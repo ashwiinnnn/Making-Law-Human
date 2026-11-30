@@ -1,43 +1,2584 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Map Is Being Redrawn</title><meta name="description" content="Who gets represented under India's proposed delimitation. A four-day tracker."><link rel="stylesheet" href="styles.css"></head><body>
-<div id="prog"></div><a class="chip" href="#live" id="chip"><span class="dot"></span>Live · day <b id="dayn">–</b>/4</a><nav id="dots"></nav><div id="tabs2"><button data-t="story" class="on">Story</button><button data-t="live"><span class="dot"></span>Live</button></div>
-<div id="story">
-<section class="grow" id="grow"><div class="stick"><div class="ttl" id="ttl"><h1>The map is <em>being redrawn.</em></h1><div class="sub">Who gets represented. Who gets more seats. Who gets left behind.</div></div>
-<svg id="hc1" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMax meet" aria-label="Lok Sabha seats growing from 543 to 815"></svg>
-<div class="ctr" id="ctr"><b id="gn">543</b><span id="gl">Lok Sabha seats today</span></div><div class="cue">SCROLL ↓</div></div></section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making Law Human</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600&family=Kalam:wght@400;700&display=swap');
 
-<section class="ch" id="now"><div class="ey rv"><span class="dot"></span>Live tracker · special sitting 30 Nov – 3 Dec</div><h2 class="rv">Next four days.</h2>
-<div class="clock rv"><div><small id="clkl">Next</small><b class="r" id="clk">--</b></div><div><small>Sitting day</small><b id="dayc">–</b></div><div><small>India time</small><b id="ist">--</b></div></div>
-<div class="rib rv" id="rib"></div><div class="feed rv" id="feed"></div><p class="note" id="fnote"></p><p><button class="on" id="togo">Open the live desk →</button></p></section>
+:root{
+  --paper:#ffffff;
+  --paper-2:#f6f5f3;
+  --ink:#0f0f0e;
+  --ink-dim:#65635d;
+  --line:#e2e0da;
+  --red:#9e1b1b;
+  --red-dim:#7a1414;
+  --red-tint:#f6e7e4;
+  --blue:#1d4ed8;
+  --blue-tint:#e3eafd;
+  --gold:#c98a12;
+  --gold-tint:#faf0d9;
+  --yellow:#f0c419;
+  --yellow-tint:#fdf3d2;
+  --orange:#c2410c;
+  --orange-tint:#fbe6db;
+  --green:#166534;
+  --green-tint:#e2f3e6;
+  --purple:#6d28d9;
+  --purple-tint:#efe6fc;
+  --mono:'Space Mono',monospace;
+  --sans:'Inter',sans-serif;
+  --display:'Inter',sans-serif;
+  --legal:Georgia,'Times New Roman',serif;
+  --content-blue:#1d4ed8;
+  --content-yellow:#f5d444;
+  --container:900px;
+  --container-wide:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+p{text-align:justify;text-justify:inter-word;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+::selection{background:var(--red-tint);color:var(--ink);}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+img,video{max-width:100%;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+.wrap-wide{max-width:var(--container-wide);margin:0 auto;padding:0 28px;}
 
-<section class="ch" id="vote"><div class="ey rv">Play</div><h2 class="rv">Can it pass?</h2>
-<p class="lead rv">In April it got <b>298</b> and needed <b>352</b>.<sup><a href="#s2">2</a></sup> Reports now put the supportive side near <b>354</b> against <b>360</b> if all 540 sit.<sup><a href="#s20">20</a><a href="#s28">28</a></sup> Tap a party to test it.</p>
-<svg id="hc2" viewBox="0 0 1000 520" aria-label="Lok Sabha seats coloured by vote"></svg>
-<div class="chips" id="chips"></div><div class="row"><small>Unconfirmed parties vote</small><button data-u="Against" class="on">Against</button><button data-u="Out">Stay out</button><button data-u="For">For</button></div><div id="why">Tap a party chip to see what is reported.</div>
-<div class="vd"><div><div class="big" id="vbig">–</div><p class="cap" id="vsub"></p></div><div><div class="cap">FOR</div><div class="bar"><i id="bf" style="background:var(--red)"></i></div><div class="cap">TWICE AGAINST (needed)</div><div class="bar"><i id="ba" style="background:var(--fg)"></i></div><div class="cap" id="vt"></div></div></div>
-<p class="note">Two tests: more than half of all sitting members, and two-thirds of those present and voting, which simply means For ≥ 2 × Against. Staying out helps the side with fewer votes. Party strength: sansad.in record of 14 Nov via a secondary listing<sup><a href="#s9">9</a></sup>. Educational illustration, not a result.<sup><a href="#s17">17</a></sup></p></section>
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--red);width:0%;z-index:300;transition:width .1s linear;}
 
-<section class="ch" id="seats"><div class="ey rv">Explore</div><h2 class="rv">Who gets the seats?</h2>
-<p class="lead rv">Every tile is a State, sized by seats. Switch the rule.</p>
-<div class="row"><button data-m="now" class="on">Today · 543</button><button data-m="bill">The bill · +50% each</button><button data-m="pop">By population (not in the bill)</button><button id="south">Highlight South</button></div>
-<div class="lg" id="lg"></div><div class="carto" id="carto"></div><div id="ro" class="cap">Tap a tile.</div>
-<div class="share" id="share"></div>
-<p class="note">The bill raises every State's seats 50% and, reportedly, freezes shares until 2051<sup><a href="#s4">4</a></sup>. The population view is our illustration of what southern States feared: 815 seats split by approximate 2011 population<sup><a href="#s12">12</a></sup>, small-State minimums ignored. Rounding in the real bill is unconfirmed. J&amp;K uses the old combined geometry. <span class="tg EDITORIAL">EDITORIAL</span><sup><a href="#s17">17</a></sup></p></section>
+.tabnav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+.tabnav-inner{max-width:var(--container-wide);margin:0 auto;display:flex;align-items:stretch;padding:0 28px;}
+.brand-mark{display:flex;align-items:center;flex-shrink:0;padding:0 20px 0 0;margin-right:12px;text-decoration:none;}
+.brand-mark-text{font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;}
+.brand-mark-text em{font-style:normal;color:var(--red);}
+.tabnav-links{display:flex;overflow-x:auto;margin-left:auto;}
+.tabnav-links a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;padding:17px 15px;color:var(--ink-dim);
+  text-decoration:none;flex-shrink:0;transition:color .15s ease;position:relative;
+}
+.tabnav-links a:hover{color:var(--ink);}
+.tabnav-links a.current{color:var(--ink);}
+.tabnav-links a.current::after{transform:scaleX(1);}
+.tabnav-links a::after{content:'';position:absolute;left:15px;right:15px;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .18s ease;transform-origin:left;}
+.tabnav-links a:hover::after{transform:scaleX(1);}
 
-<section class="ch" id="bills"><div class="ey rv">Decode</div><h2 class="rv">Three bills.</h2><p class="lead rv">Tap a card to flip it.</p>
-<div class="cards rv"><button class="card"><div><span class="fa"><small>Bill 1</small><h3>132nd Amendment</h3><p>The gate.</p></span><span class="fb"><p>Raises the Lok Sabha ceiling to 850 (up to 815 States, 35 UTs) and reportedly freezes shares between States until 2051.<sup><a href="#s4">4</a><a href="#s11">11</a></sup> Needs both constitutional tests.</p></span></div></button>
-<button class="card"><div><span class="fa"><small>Bill 2</small><h3>Delimitation (Second)</h3><p>The map.</p></span><span class="fb"><p>Carries the uniform 50% increase (Section 10) and redraws constituency lines. The President recommended it on 28 Nov.<sup><a href="#s4">4</a><a href="#s5">5</a></sup></p></span></div></button>
-<button class="card"><div><span class="fa"><small>Bill 3</small><h3>UT Laws (Second)</h3><p>The fine print.</p></span><span class="fb"><p>A companion bill adjusting Union Territory laws to fit. Its text isn't reviewed here: read it on Digital Sansad.<sup><a href="#s6">6</a><a href="#s13">13</a></sup></p></span></div></button></div>
-<div class="big33 rv"><b>33%</b><p>Seats for women. The 106th Amendment came into force on 16 April; this package is meant to make it workable.<sup><a href="#s3">3</a></sup></p></div></section>
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:120px 24px 90px;position:relative;text-align:center;overflow:hidden;
+  background:#f7f4ee;
+  --mx:50%; --my:38%;
+}
+.hero-noise{position:absolute;inset:0;z-index:0;opacity:.6;pointer-events:none;
+  background-image:radial-gradient(circle, rgba(15,15,14,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.hero-jargon{position:absolute;inset:0;z-index:1;}
+.hero-jargon span{
+  position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:rgba(15,15,14,.16);text-transform:uppercase;white-space:nowrap;
+  transition:color .25s ease,opacity .25s ease;
+  pointer-events:auto;cursor:pointer;
+}
+.hero-jargon span:hover{color:var(--jc,var(--red));}
+.hero-jargon span.near{color:var(--jc,var(--red));}
+.hero-jargon span.humanized{
+  color:var(--jc,var(--orange)) !important;text-decoration:line-through;text-decoration-thickness:1.5px;
+  text-decoration-color:var(--jc,var(--orange));opacity:.8 !important;cursor:default;
+}
+.hero-counter{
+  position:relative;z-index:2;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);
+  letter-spacing:.06em;text-transform:uppercase;margin-top:8px;
+}
+.hero-counter span{color:var(--red);font-weight:700;}
 
-<section class="ch" id="srcs"><div class="ey rv">Check everything</div><h2 class="rv">Sources.</h2><p class="lead rv">Yellow numbers across the page point here.</p>
-<ol class="src" id="srcl"></ol><p class="note">Labels: <span class="tg OFFICIAL">OFFICIAL DOCUMENT</span><span class="tg REPORTED">REPORTED</span><span class="tg EDITORIAL">EDITORIAL ANALYSIS</span>. A party's stance not listed is “not confirmed”. Update the tracker without code: publish a Google Sheet tab as CSV and paste its link into config.js (see README).</p></section>
-<footer>The Map Is Being Redrawn · an independent public-interest project · data as of 30 Nov 2026</footer>
+.hero-eyebrow{position:relative;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:18px;}
+.hero-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:40px;}
+.hero-tags span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line);padding:6px 13px;border-radius:12px;}
+.hero-logo-stage{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;pointer-events:none;}
+.hero-logo-video-wrap{width:100%;}
+.hero-logo-video-wrap video{display:block;width:100%;height:auto;}
+.hero-logo-video-wrap.reveal{opacity:0;transform:translateY(10px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.hero-logo-video-wrap.reveal.in{opacity:1;transform:translateY(0);}
+.hero-logo-text{display:flex;flex-direction:column;align-items:center;line-height:.92;}
+.hero-logo-text .hlt-line1{font-family:var(--sans);font-weight:900;font-size:clamp(46px,10vw,120px);letter-spacing:-0.04em;color:var(--ink);}
+.hero-logo-text .hlt-line2-wrap{position:relative;display:inline-block;}
+.hero-logo-text .hlt-line2{
+  font-family:var(--sans);font-weight:900;font-size:clamp(46px,10vw,120px);letter-spacing:-0.04em;color:var(--red);
+  position:relative;z-index:1;
+}
+.hlt-scribble{position:absolute;left:-4%;right:-4%;bottom:-6px;width:108%;height:auto;z-index:0;overflow:visible;}
+.hlt-scribble path{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);}
+.hlt-scribble.in path{stroke-dashoffset:0;}
+.hero-subline{
+  position:relative;z-index:2;font-size:clamp(18px,2.3vw,24px);color:var(--ink-dim);margin-top:32px;
+  letter-spacing:-0.005em;max-width:42ch;text-align:center;
+}
+.hero-subline strong{color:var(--ink);font-weight:700;}
+.hero-subline .w{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;}
+.hero-subline.in .w{opacity:1;transform:translateY(0);}
+.hero-scroll-cue{
+  position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);
+  transition:color .2s ease;
+}
+.hero-scroll-cue:hover{color:var(--red);}
+.hero-scroll-cue svg{width:14px;height:14px;animation:scrollBob 2s ease-in-out infinite;}
+@keyframes scrollBob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+.intro{padding:8px 24px 24px;}
+.intro-inner{max-width:var(--container);margin:0 auto;width:100%;}
+.intro .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:22px;}
+.intro h1{
+  font-family:var(--display);font-size:clamp(34px,5.6vw,60px);font-weight:800;letter-spacing:-0.02em;line-height:1.14;
+  margin-bottom:22px;text-align:left;
+}
+
+/* --- crayon strike-through (double waxy pass, hand-drawn) --- */
+.intro h1 .strike{position:relative;color:var(--ink-dim);}
+.intro h1 .strike::before,
+.intro h1 .strike::after{
+  content:'';position:absolute;left:-2%;right:-3%;top:48%;height:14px;
+  background-repeat:no-repeat;background-size:100% 100%;pointer-events:none;
+}
+.intro h1 .strike::before{
+  transform:rotate(-1.4deg) translateY(-2px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14'%3E%3Cpath d='M3,8 C40,3 70,10 110,5 C150,1 180,9 220,6 C260,3 300,10 340,5 C365,3 385,7 397,6' stroke='%239e1b1b' stroke-width='6' fill='none' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
+}
+.intro h1 .strike::after{
+  transform:rotate(-2.2deg) translateY(1px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14'%3E%3Cpath d='M2,6 C45,10 75,4 115,8 C155,11 190,3 225,7 C265,10 305,4 345,8 C368,10 385,6 398,7' stroke='%23c23a3a' stroke-width='5.5' fill='none' stroke-linecap='round' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* --- crayon highlight scribble behind "left of them" --- */
+.intro h1 mark{
+  background:none;padding:2px 8px 6px;border-radius:0;font-style:italic;
+  display:inline-block;position:relative;transform:rotate(-1deg);
+}
+.intro h1 mark::before{
+  content:'';position:absolute;left:-6%;right:-6%;top:2%;bottom:-6%;z-index:-1;
+  background-repeat:no-repeat;background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 60'%3E%3Cg opacity='0.75'%3E%3Cpath d='M6,14 C40,4 90,18 130,8 C160,2 195,12 214,10 C210,20 214,30 213,40 C180,48 130,36 95,46 C60,54 25,44 7,50 C4,38 8,26 6,14Z' fill='%23f0c419'/%3E%3Cpath d='M8,16 C50,8 95,20 135,10' stroke='%23c98a12' stroke-width='2' fill='none' opacity='0.4'/%3E%3Cpath d='M10,44 C50,50 90,40 130,44' stroke='%23c98a12' stroke-width='2' fill='none' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.intro p.sub{font-size:17px;color:var(--ink-dim);max-width:56ch;margin-top:4px;line-height:1.75;}
+.intro-cta{margin-top:36px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.intro-cta a.start-link{
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;transition:.15s;
+}
+.intro-cta a.start-link:hover{color:var(--red);border-color:var(--red);}
+
+.highlight-teaser{margin-top:46px;width:100%;border:1px solid var(--line);background:var(--paper);box-shadow:0 24px 48px -32px rgba(0,0,0,.28);}
+.ht-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 48px;background:var(--paper-2);border-bottom:1px solid var(--line);}
+.ht-bar-tab{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--red);padding:3px 8px;border-radius:2px;}
+.ht-bar-label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);font-weight:600;}
+.ht-bar-tag{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--ink-dim);opacity:.65;margin-left:auto;}
+.ht-body{padding:44px 48px 40px;}
+.highlight-teaser-text{font-family:var(--legal);font-size:19px;line-height:1.95;color:var(--ink-dim);margin:0;max-width:78ch;text-align:left;}
+.hl-word{cursor:pointer;padding:1px 3px;border-radius:2px;border-bottom:1.5px dotted var(--line);transition:background .2s ease,color .2s ease,border-color .2s ease;}
+.hl-word:hover{background:var(--paper-2);border-color:var(--ink-dim);}
+.hl-word.active{background:var(--yellow-tint);color:var(--ink);border-bottom-color:transparent;}
+.hl-word.active.hl-key{background:var(--content-yellow);color:var(--ink);font-weight:600;}
+.ht-divider{height:1px;background:var(--line);margin:22px 0 18px;}
+.highlight-teaser-hint{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);}
+.ht-hint-icon{font-size:12px;}
+.highlight-teaser-note{font-family:var(--display);font-style:italic;font-weight:500;font-size:16px;color:var(--red);margin-top:12px;min-height:24px;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease;}
+.highlight-teaser-note.show{opacity:1;transform:translateY(0);}
+@media (max-width:640px){
+  .highlight-teaser{margin-top:32px;}
+  .ht-bar{padding:11px 16px;gap:10px;}
+  .ht-bar-tag{margin-left:0;width:100%;}
+  .ht-body{padding:22px 18px 20px;}
+  .highlight-teaser-text{font-size:14.5px;line-height:1.85;}
+}
+
+.redesign-block{margin-top:64px;border:1px solid var(--line);}
+.redesign-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper-2);flex-wrap:wrap;gap:12px;}
+.redesign-bar .filetitle{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);}
+.toggle{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper);}
+.toggle button{
+  border:none;background:transparent;color:var(--ink-dim);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.05em;text-transform:uppercase;padding:8px 16px;transition:.2s;
+}
+.toggle button.active{background:var(--ink);color:var(--paper);font-weight:700;}
+.redesign-content{padding:40px;transition:padding .4s ease;}
+
+.doc{transition:all .1s;}
+.doc.legal p{
+  font-family:var(--legal);font-size:17px;line-height:1.75;color:var(--ink);
+  margin-bottom:16px;letter-spacing:0.01em;
+}
+.doc.legal .doc-head{font-family:var(--legal);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px;color:var(--ink-dim);}
+.doc.legal .doc-clause-num{font-family:var(--legal);font-weight:700;}
+
+.doc.human p{
+  font-family:var(--sans);font-size:17px;line-height:1.75;color:var(--ink);
+  margin-bottom:20px;max-width:60ch;
+}
+.doc.human .doc-head{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:20px;}
+.doc.human mark{background:none;padding:2px 8px 5px;display:inline-block;position:relative;transform:rotate(-0.6deg);}
+.doc.human mark::before{
+  content:'';position:absolute;left:-5%;right:-5%;top:0;bottom:-10%;z-index:-1;
+  background-repeat:no-repeat;background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 40'%3E%3Cpath d='M4,10 C50,2 100,14 140,6 C165,1 195,9 216,7 C213,16 216,24 215,32 C170,38 110,28 70,34 C40,38 15,32 5,36 C3,28 5,18 4,10Z' fill='%23f0c419' opacity='0.8'/%3E%3C/svg%3E");
+  filter:url(#crayonRough);
+}
+.doc.human p.pull{font-family:var(--display);font-size:25px;font-weight:500;font-style:italic;line-height:1.4;max-width:24ch;margin:30px 0;}
+
+.redesign-caption{padding:0 40px 32px;font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+
+section{padding:92px 0;border-top:1px solid var(--line);}
+#origin{background:var(--gold-tint);border-top:none;}
+#rt{background:var(--red-tint);border-top:none;}
+.pattern-dots{
+  background-image:radial-gradient(circle, rgba(15,15,14,.1) 1.6px, transparent 1.6px);
+  background-size:20px 20px;
+}
+#board{background:var(--paper-2);}
+section.tight{padding:68px 0;}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:block;text-align:left;}
+.eyebrow::after{
+  content:'';display:block;width:56px;height:10px;margin-top:8px;background-repeat:repeat-x;background-size:16px 10px;opacity:.85;
+  filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0,5 Q4,0.5 8,5 T16,5' stroke='%239e1b1b' stroke-width='3.4' fill='none' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E");
+}
+#ai .eyebrow::after,.demo .eyebrow::after,.museum .eyebrow::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0,3.5 Q3.5,0.5 7,3.5 T14,3.5' stroke='%23e05a5a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.color-section.blue .eyebrow::after,.color-section.red .eyebrow::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0,3.5 Q3.5,0.5 7,3.5 T14,3.5' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.75;
+}
+.color-section.yellow .eyebrow::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0,3.5 Q3.5,0.5 7,3.5 T14,3.5' stroke='%230f0f0e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.6;
+}
+h2{font-family:var(--display);font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-0.02em;margin-bottom:24px;max-width:20ch;line-height:1.14;text-align:left;position:relative;display:inline-block;}
+h2::after{
+  content:'';display:block;width:64px;height:12px;margin-top:2px;background-repeat:no-repeat;background-size:100% 100%;opacity:.85;filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20'%3E%3Cpath d='M3,11 C25,4 45,15 65,8 C85,2 105,13 127,9' stroke='%23c98a12' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#ai h2::after,.demo h2::after,.museum h2::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20'%3E%3Cpath d='M3,11 C25,4 45,15 65,8 C85,2 105,13 127,9' stroke='%23e05a5a' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.color-section.blue h2::after,.color-section.red h2::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20'%3E%3Cpath d='M3,11 C25,4 45,15 65,8 C85,2 105,13 127,9' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.7;
+}
+.color-section.yellow h2::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20'%3E%3Cpath d='M3,11 C25,4 45,15 65,8 C85,2 105,13 127,9' stroke='%230f0f0e' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.55;
+}
+.lede{font-family:var(--sans);font-size:17px;color:var(--ink-dim);max-width:60ch;margin-bottom:44px;text-align:justify;line-height:1.75;}
+
+.prose p{font-size:17px;margin-bottom:20px;max-width:66ch;line-height:1.75;}
+.prose p.pull{font-family:var(--display);font-size:24px;font-weight:500;font-style:italic;text-align:left;line-height:1.45;max-width:26ch;margin:40px 0;}
+.origin-illus{margin:48px 0;display:flex;justify-content:center;}
+.origin-illus svg{width:100%;height:auto;max-width:640px;display:block;}
+
+.rt-box{border:1px solid var(--line);background:var(--paper-2);padding:40px;margin-top:40px;}
+.rt-clause{font-family:var(--display);font-size:19px;font-style:italic;font-weight:500;margin-bottom:32px;line-height:1.6;}
+.rt-clause .fill{color:var(--red);font-style:normal;font-family:var(--mono);font-size:16px;position:relative;padding-bottom:4px;}
+.rt-clause .fill::after{
+  content:'';position:absolute;left:-2%;right:-2%;bottom:-6px;height:8px;background-repeat:no-repeat;background-size:100% 100%;filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2,6 C25,1 45,10 70,5 C95,0.5 120,9 148,5' stroke='%239e1b1b' stroke-width='4.5' fill='none' stroke-linecap='round' opacity='0.75'/%3E%3C/svg%3E");
+}
+input[type="range"]{width:100%;-webkit-appearance:none;height:3px;background:var(--line);border-radius:2px;outline:none;margin-bottom:16px;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--red);border-radius:50%;cursor:pointer;box-shadow:0 0 0 4px var(--paper-2);}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;background:var(--red);border-radius:50%;cursor:pointer;border:none;}
+.rt-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-dim);font-family:var(--mono);margin-bottom:26px;text-transform:uppercase;letter-spacing:.06em;}
+.rt-meter{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px;}
+.rt-meter-fill{height:100%;background:linear-gradient(90deg,var(--red-tint),var(--red));width:20%;transition:width .15s ease;}
+.rt-meter-label{font-size:13px;font-family:var(--mono);color:var(--ink-dim);}
+
+.questions{border-top:1px solid var(--line);}
+.question{padding:28px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(19px,2.4vw,26px);font-weight:500;display:flex;gap:24px;align-items:baseline;transition:.2s;text-align:left;}
+.question:hover{color:var(--red);}
+.question span{font-size:12px;color:var(--ink-dim);font-weight:500;white-space:nowrap;font-family:var(--mono);position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;}
+.question span::before{
+  content:'';position:absolute;inset:0;border:2px solid var(--gold);border-radius:58% 42% 55% 45%/45% 55% 42% 58%;
+  transform:rotate(-6deg);opacity:.55;filter:url(#crayonRough);z-index:-1;
+}
+
+.rooms-intro{max-width:70ch;}
+.rooms-intro p{font-size:17px;line-height:1.75;margin-bottom:18px;color:var(--ink-dim);}
+.venn-wrap{max-width:660px;margin:52px auto 0;padding:20px;}
+.venn-svg{width:100%;height:auto;display:block;overflow:visible;}
+.venn-c{
+  fill-opacity:.62;stroke-width:0;cursor:pointer;mix-blend-mode:multiply;
+  transition:fill-opacity .3s ease,transform .3s cubic-bezier(.2,.8,.3,1);
+  transform-box:fill-box;transform-origin:center;
+  animation:vennFloat 7s ease-in-out infinite;
+}
+.venn-c[data-i="0"]{fill:url(#vennGradRed);animation-delay:0s;}
+.venn-c[data-i="1"]{fill:url(#vennGradGold);animation-delay:.5s;}
+.venn-c[data-i="2"]{fill:url(#vennGradOrange);animation-delay:1s;}
+.venn-c[data-i="3"]{fill:url(#vennGradBlue);animation-delay:1.5s;}
+@keyframes vennFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@media (prefers-reduced-motion: reduce){.venn-c{animation:none;}}
+.venn-c:hover,.venn-c.active{fill-opacity:.88;transform:scale(1.045);}
+.venn-label{font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;fill:var(--ink);text-anchor:middle;cursor:pointer;transition:fill .2s ease,opacity .2s ease;opacity:.72;}
+.venn-label:hover,.venn-label.active{fill:var(--ink);opacity:1;}
+.venn-center{font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;fill:#fff;text-anchor:middle;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));}
+.venn-detail{margin-top:8px;max-width:520px;margin-left:auto;margin-right:auto;}
+.venn-detail-panel{display:none;text-align:center;padding:24px 0 0;}
+.venn-detail-panel.active{display:block;}
+.venn-detail-panel h4{font-family:var(--display);font-weight:800;font-size:20px;margin-bottom:14px;}
+.venn-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.venn-tags span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-dim);border:1px solid var(--line);padding:5px 11px;border-radius:12px;}
+
+.stair-diagram{display:flex;align-items:flex-end;gap:2px;margin:44px 0 8px;border-bottom:2px solid var(--ink);}
+.stair-step{
+  flex:1;height:var(--h);background:var(--paper-2);border:1px solid var(--line);border-bottom:none;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;
+  padding:14px 6px;cursor:pointer;transition:background .2s ease,transform .2s ease;position:relative;
+}
+.stair-step:hover,.stair-step.linked{transform:translateY(-4px);}
+.stair-step:nth-child(3n+1):hover,.stair-step:nth-child(3n+1).linked{background:var(--red-tint);}
+.stair-step:nth-child(3n+2):hover,.stair-step:nth-child(3n+2).linked{background:var(--gold-tint);}
+.stair-step:nth-child(3n+3):hover,.stair-step:nth-child(3n+3).linked{background:var(--orange-tint);}
+.stair-n{font-family:var(--mono);font-size:11px;font-weight:700;margin-bottom:8px;padding-bottom:5px;
+  -webkit-mask-image:none;
+}
+.stair-n::after{
+  content:'';display:block;width:26px;height:8px;margin-top:5px;background-color:currentColor;filter:url(#crayonRough);
+  -webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:13px 8px;mask-size:13px 8px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8'%3E%3Cpath d='M0,4 Q3.25,0.5 6.5,4 T13,4' stroke='black' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8'%3E%3Cpath d='M0,4 Q3.25,0.5 6.5,4 T13,4' stroke='black' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.stair-step:nth-child(3n+1) .stair-n{color:var(--red);}
+.stair-step:nth-child(3n+2) .stair-n{color:var(--gold);}
+.stair-step:nth-child(3n+3) .stair-n{color:var(--orange);}
+.stair-label{font-family:var(--display);font-weight:700;font-size:13px;line-height:1.2;}
+.layer.linked{background:var(--paper-2);padding-left:14px;}
+.layers{counter-reset:layer;border-top:1px solid var(--line);position:relative;}
+.layers::before{
+  content:'';position:absolute;left:8px;top:16px;bottom:16px;width:20px;z-index:0;
+  background-repeat:repeat-y;background-position:top center;background-size:20px 90px;
+  opacity:.6;filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='90'%3E%3Cpath d='M10,0 C4,12 16,24 9,36 C3,48 17,60 10,72 C5,80 14,86 10,90' stroke='%23c98a12' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.layer{counter-increment:layer;display:block;position:relative;padding:30px 0 30px 76px;border-bottom:1px solid var(--line);transition:background .2s ease,padding-left .2s ease;}
+.layer:nth-child(1){--card-c:var(--red);}
+.layer:nth-child(2){--card-c:var(--gold);}
+.layer:nth-child(3){--card-c:var(--orange);}
+.layer:nth-child(4){--card-c:var(--red);}
+.layer:nth-child(5){--card-c:var(--gold);}
+.layer:nth-child(6){--card-c:var(--orange);}
+.layer:hover,.layer.linked{background:var(--paper-2);padding-left:86px;}
+.layer::before{
+  content:'';position:absolute;left:0;top:30px;width:34px;height:30px;z-index:1;
+  background:var(--paper);
+  border:2.5px solid var(--card-c,var(--red));border-radius:58% 42% 52% 48%/48% 58% 42% 52%;transform:rotate(-3deg);
+  filter:url(#crayonRough);
+}
+.layer:hover::before,.layer.linked::before{background:var(--paper-2);}
+.layer::after{
+  content:counter(layer,decimal-leading-zero);font-size:12px;font-weight:700;color:var(--card-c,var(--red));font-family:var(--mono);
+  position:absolute;left:0;top:30px;width:34px;height:30px;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+}
+.layer-row{display:flex;gap:18px;align-items:flex-start;}
+.layer-icon{width:30px;height:30px;flex-shrink:0;transition:transform .3s cubic-bezier(.2,.8,.3,1);color:var(--card-c,var(--red));}
+.layer:hover .layer-icon,.layer.linked .layer-icon{transform:scale(1.15) rotate(6deg);}
+.layer h4{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:6px;}
+.layer p{font-size:17px;color:var(--ink-dim);max-width:52ch;line-height:1.75;}
+
+#ai{background:var(--ink);color:var(--paper-2);border-top:none;position:relative;overflow:hidden;}
+#ai .wrap-wide{position:relative;z-index:1;}
+#ai .eyebrow{color:var(--red);}
+#ai h2{color:var(--paper);}
+#ai .lede{color:#a6a49d;}
+
+.ai-cancannot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333230;border:1px solid #333230;margin-top:48px;}
+.ai-cc-col{background:#141412;padding:28px 26px;}
+.ai-cc-tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;}
+.ai-cc-can .ai-cc-tag{color:#6ea86e;}
+.ai-cc-cannot .ai-cc-tag{color:var(--red);}
+.ai-cc-item{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#c1bfb8;line-height:1.55;padding:11px 0;border-top:1px solid #262521;}
+.ai-cc-item:first-of-type{border-top:none;padding-top:0;}
+.ai-cc-mark{flex-shrink:0;font-weight:700;font-size:13px;width:18px;text-align:center;}
+.ai-cc-can .ai-cc-mark{color:#6ea86e;}
+.ai-cc-cannot .ai-cc-mark{color:var(--red);}
+
+.ai-layers{margin-top:8px;}
+.ai-layers-h{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-0.015em;color:var(--paper);max-width:20ch;line-height:1.2;margin-bottom:16px;}
+.ai-layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#333230;border:1px solid #333230;margin-top:32px;}
+.ai-layer-card{background:#141412;padding:24px 22px;position:relative;}
+.al-n{font-family:var(--mono);font-size:10.5px;color:#8c8a84;letter-spacing:.05em;}
+.ai-layer-card h4{font-family:var(--display);font-size:18px;font-weight:700;color:var(--paper);margin:8px 0 8px;}
+.al-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:10px;margin-bottom:12px;}
+.ai-layer-card.ai-strong .al-tag{background:rgba(110,168,110,.15);color:#8fc98f;border:1px solid rgba(110,168,110,.35);}
+.ai-layer-card.ai-weak .al-tag{background:rgba(158,27,27,.15);color:#e08a8a;border:1px solid rgba(158,27,27,.4);}
+.ai-layer-card.ai-mixed .al-tag{background:rgba(245,212,68,.12);color:#e8c765;border:1px solid rgba(245,212,68,.35);}
+.ai-layer-card p{font-size:13.5px;color:#a6a49d;line-height:1.55;margin:0;}
+@media (max-width:780px){
+  .ai-cancannot{grid-template-columns:1fr;}
+  .ai-layer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:480px){
+  .ai-layer-grid{grid-template-columns:1fr;}
+}
+
+.color-section{padding:76px 0;border-top:1px solid var(--line);position:relative;}
+.color-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:11px;background-repeat:repeat-x;background-size:22px 11px;opacity:.85;
+}
+.color-section.blue::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0,5.5 Q5.5,0.5 11,5.5 T22,5.5' stroke='%23ffffff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+.color-section.red::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0,5.5 Q5.5,0.5 11,5.5 T22,5.5' stroke='%23ffffff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+.color-section.yellow::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0,5.5 Q5.5,0.5 11,5.5 T22,5.5' stroke='%230f0f0e' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity:.35;
+}
+.color-section.blue{background:var(--content-blue);color:#fff;border-top:none;}
+.color-section.red{background:var(--red);color:#fff;border-top:none;}
+.color-section.yellow{background:var(--content-yellow);color:var(--ink);border-top:none;}
+.color-section.blue .eyebrow,.color-section.red .eyebrow{color:rgba(255,255,255,.75);}
+.color-section.yellow .eyebrow{color:rgba(15,15,14,.6);}
+.color-section.blue h2,.color-section.red h2{color:#fff;}
+.color-section.blue .lede,.color-section.red .lede{color:rgba(255,255,255,.82);}
+.color-section.yellow .lede{color:rgba(15,15,14,.7);}
+.color-section.blue .pilot-tag,.color-section.red .pilot-tag{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.85);}
+.color-section.yellow .pilot-tag{border-color:rgba(15,15,14,.3);color:rgba(15,15,14,.75);}
+.color-section.blue .color-stats,.color-section.red .color-stats{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.3);}
+.color-section.yellow .color-stats{background:rgba(15,15,14,.15);border-color:rgba(15,15,14,.2);}
+.color-section.blue .color-stat,.color-section.red .color-stat{background:transparent;}
+.color-section.yellow .color-stat{background:transparent;}
+.color-section.blue .color-stat .num,.color-section.red .color-stat .num{color:#fff;}
+.color-section.yellow .color-stat .num{color:var(--ink);}
+.color-section.blue .color-stat .cap,.color-section.red .color-stat .cap{color:rgba(255,255,255,.78);}
+.color-section.yellow .color-stat .cap{color:rgba(15,15,14,.65);}
+.color-section.blue .color-stat .stat-icon,.color-section.red .color-stat .stat-icon{color:rgba(255,255,255,.85);}
+.color-section.yellow .color-stat .stat-icon{color:rgba(15,15,14,.7);}
+.color-section.blue .use-cases,.color-section.red .use-cases{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.3);}
+.color-section.yellow .use-cases{background:rgba(15,15,14,.15);border-color:rgba(15,15,14,.2);}
+.color-section.blue .use-case,.color-section.red .use-case{background:transparent;}
+.color-section.yellow .use-case{background:transparent;}
+.color-section.blue .use-case .n,.color-section.red .use-case .n{color:rgba(255,255,255,.7);}
+.color-section.yellow .use-case .n{color:rgba(15,15,14,.6);}
+.color-section.blue .use-case p,.color-section.red .use-case p{color:rgba(255,255,255,.92);}
+.color-section.yellow .use-case p{color:rgba(15,15,14,.82);}
+.color-section.blue .avoid-list div,.color-section.red .avoid-list div{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.85);}
+.color-section.yellow .avoid-list div{border-color:rgba(15,15,14,.2);color:rgba(15,15,14,.75);}
+.color-section.blue .cite,.color-section.red .cite{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.78);}
+.color-section.blue .cite b,.color-section.red .cite b{color:#fff;}
+.color-section-note{font-size:14px;max-width:60ch;color:rgba(255,255,255,.82);}
+.color-section.yellow .color-section-note{color:rgba(15,15,14,.72);}
+.color-section.yellow .cite{border-color:rgba(15,15,14,.25);color:rgba(15,15,14,.65);}
+.color-section.blue .color-body p,.color-section.red .color-body p{color:rgba(255,255,255,.92);}
+.color-section.yellow .color-body p{color:rgba(15,15,14,.85);}
+.color-section .color-swatch{display:none;}
+.color-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px;}
+.color-head h2{margin-bottom:0;}
+.color-head .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
+.color-swatch{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;}
+.color-swatch .chip{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.12);}
+.color-swatch .chip.blue{background:var(--content-blue);}
+.color-swatch .chip.red{background:var(--red);}
+.color-swatch .chip.yellow{background:var(--content-yellow);}
+.color-swatch span.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
+.color-body p{font-size:17px;max-width:64ch;margin-bottom:18px;line-height:1.75;}
+.color-body p.quote{font-family:var(--display);font-size:24px;font-weight:500;font-style:italic;max-width:28ch;margin:34px 0;text-align:left;}
+.pilot-tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line);padding:4px 10px;border-radius:12px;margin-bottom:24px;}
+.color-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;margin:32px 0 44px;background:var(--line);border:1px solid var(--line);}
+.color-stat{background:var(--paper);padding:24px 22px;display:flex;flex-direction:column;transition:transform .2s ease;}
+.color-stat:hover{transform:translateY(-3px);}
+.color-stat .stat-icon{width:20px;height:20px;opacity:.7;margin-bottom:10px;color:var(--ink-dim);}
+.color-stat .num{font-size:32px;font-weight:700;display:block;font-family:var(--mono);color:var(--ink);}
+.color-stat .cap{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
+.use-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;margin-top:36px;background:var(--line);border:1px solid var(--line);}
+.use-case{background:var(--paper);padding:22px;}
+.use-case .n{font-size:11px;color:var(--ink-dim);margin-bottom:8px;display:block;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;}
+.use-case p{font-size:17px;margin:0;color:var(--ink-dim);line-height:1.75;}
+.avoid-list{margin-top:36px;font-size:13.5px;color:var(--ink-dim);}
+.avoid-list div{padding:12px 0;border-top:1px solid var(--line);}
+.cite{font-family:var(--mono);font-size:11px;color:var(--ink-dim);border-top:1px dashed var(--line);padding-top:12px;margin-top:18px;max-width:64ch;line-height:1.7;}
+.cite b{color:var(--ink);font-weight:700;}
+
+.demo{background:var(--ink);color:var(--paper-2);padding:92px 0;border-top:1px solid var(--line);position:relative;overflow:hidden;}
+.demo .wrap-wide{position:relative;z-index:1;}
+.demo .eyebrow{color:var(--red);}
+.demo h2{color:var(--paper);}
+.demo .lede{color:#a6a49d;}
+.demo-shell{border:1px solid #333230;background:#181816;margin-top:44px;}
+.demo-toolbar{display:flex;gap:10px;padding:18px 24px;border-bottom:1px solid #333230;flex-wrap:wrap;align-items:center;}
+.demo-toolbar span.hint{font-family:var(--mono);font-size:11px;color:#8c8a84;margin-right:8px;}
+.swatch-btn{border:1px solid #3a3936;background:transparent;color:var(--paper-2);font-size:12.5px;padding:9px 16px;border-radius:2px;transition:.15s;font-family:var(--mono);}
+.swatch-btn[data-c="red"]:hover,.swatch-btn[data-c="red"].active{background:var(--red);border-color:var(--red);color:#fff;}
+.swatch-btn[data-c="blue"]:hover,.swatch-btn[data-c="blue"].active{background:var(--content-blue);border-color:var(--content-blue);color:#fff;}
+.swatch-btn[data-c="yellow"]:hover,.swatch-btn[data-c="yellow"].active{background:var(--content-yellow);border-color:var(--content-yellow);color:#111;}
+.swatch-btn[data-c="none"].active{background:#3a3936;border-color:#4a4946;}
+.demo-body{padding:38px;font-size:17px;line-height:1.75;font-family:var(--sans);}
+.demo-body mark{background:transparent;color:inherit;padding:2px 4px;border-radius:2px;transition:.25s;}
+.demo-body[data-active="red"] mark.tag-red{background:var(--red);color:#fff;}
+.demo-body[data-active="blue"] mark.tag-blue{background:var(--content-blue);color:#fff;}
+.demo-body[data-active="yellow"] mark.tag-yellow{background:var(--content-yellow);color:#111;}
+.demo-caption{padding:16px 38px 32px;font-size:11.5px;color:#8c8a84;font-family:var(--mono);border-top:1px solid #333230;line-height:1.6;}
+
+.hli-tool{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;margin-top:44px;}
+.hli-input{border:1px solid var(--line);background:var(--paper-2);padding:24px;position:sticky;top:92px;}
+
+.uploader-drop{
+  border:1.5px dashed var(--line);padding:26px 20px;text-align:center;cursor:pointer;
+  transition:border-color .2s ease,background .2s ease;color:var(--ink-dim);
+}
+.uploader-drop:hover,.uploader-drop.drag{border-color:var(--red);background:var(--red-tint);color:var(--ink);}
+.uploader-drop svg{width:22px;height:22px;margin-bottom:10px;opacity:.7;}
+.uploader-drop p{font-size:13px;margin:0;}
+.uploader-drop strong{color:var(--ink);}
+#uploaderText{
+  width:100%;margin-top:14px;padding:16px;border:1px solid var(--line);background:var(--paper-2);
+  font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--ink);min-height:160px;resize:vertical;
+}
+#uploaderText:focus{outline:none;border-color:var(--red);}
+.uploader-btn{
+  margin-top:14px;width:100%;padding:13px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.uploader-btn:hover{background:var(--red);border-color:var(--red);}
+.uploader-caveat{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);margin-top:16px;line-height:1.6;}
+
+.hli-output{border:1px solid var(--line);background:var(--paper-2);padding:28px 32px;}
+.hli-score-big{display:flex;align-items:flex-start;flex-direction:column;gap:2px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.hli-score-row{display:flex;align-items:baseline;gap:10px;}
+.hli-score-row span:first-child{font-family:var(--display);font-size:52px;font-weight:800;line-height:1;transition:color .3s ease;}
+.hli-score-label{font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-transform:uppercase;line-height:1.4;}
+.hli-score-tagline{font-family:var(--display);font-style:italic;font-weight:600;font-size:16px;margin-top:8px;color:var(--ink);}
+.hli-dominant-stat{font-family:var(--mono);font-size:13px;color:var(--ink-dim);margin-top:6px;}
+.hli-dominant-stat b{font-family:var(--display);font-weight:800;font-size:20px;color:var(--red);font-style:normal;}
+.hli-mode-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line);padding:3px 9px;border-radius:10px;margin-top:10px;display:inline-block;}
+.hli-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:8px;margin-left:6px;vertical-align:1px;background:var(--line);color:var(--ink-dim);}
+.hli-tag.live{background:var(--red);color:#fff;}
+
+.hli-why{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
+.hli-why h5{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;}
+.hli-waterfall{font-family:var(--mono);font-size:12.5px;}
+.hli-wf-row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);}
+.hli-wf-row:last-child{border-bottom:none;padding-top:12px;margin-top:4px;border-top:1px solid var(--ink);font-weight:700;}
+.hli-wf-val{width:52px;flex-shrink:0;text-align:right;}
+.hli-wf-val.neg{color:var(--red);}
+.hli-wf-label{color:var(--ink-dim);}
+.hli-wf-row:last-child .hli-wf-label{color:var(--ink);}
+
+.hli-cat-groups{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.hli-cat-group{margin-bottom:0;}
+.hli-cat-group h6{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px;min-height:28px;}
+.hli-cat-group .frac{color:var(--red);font-weight:700;}
+.hli-cat-group .exp-table{min-width:0;}
+
+.hli-textonly-banner{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);border:1px dashed var(--line);
+  padding:6px 12px;margin-bottom:22px;
+}
+
+.radar-wrap{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
+.radar-wrap h5{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:16px;}
+.radar-wrap svg{width:100%;max-width:200px;display:block;margin:0 auto;}
+.radar-data{transition:points .4s ease;}
+.hli-verdict{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);}
+.hli-verdict-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px;}
+.hli-verdict-text{font-family:var(--display);font-weight:600;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink);}
+.hli-verdict-text b{font-style:normal;font-weight:800;color:var(--red);}
+.hli-verdict-stats{display:flex;gap:22px;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);flex-wrap:wrap;}
+.hli-verdict-stats b{display:block;font-family:var(--display);font-size:20px;font-weight:800;color:var(--ink);}
+@media (max-width:900px){.hli-cat-groups{grid-template-columns:1fr;gap:32px;}}
+@media (max-width:780px){.hli-tool{grid-template-columns:1fr;gap:40px;}.hli-input{position:static;top:auto;}}
+
+.board-meta{display:flex;gap:40px;flex-wrap:wrap;margin:8px 0 8px;padding-bottom:36px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-dim);}
+.board-meta b{display:block;font-family:var(--display);font-size:26px;font-weight:800;color:var(--ink);}
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;}
+.flip-card{perspective:900px;text-decoration:none;color:inherit;display:block;aspect-ratio:1;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;}
+.flip-card:hover .flip-inner,.flip-card:focus .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);padding:14px;}
+.flip-front{background:var(--paper);}
+.flip-card:nth-child(3n+1) .flip-num{color:var(--red);}
+.flip-card:nth-child(3n+2) .flip-num{color:var(--gold);}
+.flip-card:nth-child(3n+3) .flip-num{color:var(--orange);}
+.flip-card:nth-child(even) .flip-num{transform:rotate(4deg);}
+.flip-num{
+  font-family:var(--mono);font-size:12px;margin-bottom:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;
+  position:relative;transform:rotate(-4deg);
+}
+.flip-num::before{
+  content:'';position:absolute;inset:0;border:2.5px solid currentColor;border-radius:60% 40% 55% 45%/50% 60% 40% 55%;
+  filter:url(#crayonRough);
+}
+.flip-title{font-family:var(--display);font-weight:800;font-size:15px;line-height:1.25;}
+.flip-back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);gap:10px;}
+.flip-desc{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#c9c7c1;}
+.flip-arrow{font-size:22px;color:var(--orange);}
+@media (max-width:780px){.flip-grid{grid-template-columns:repeat(2,1fr);}}
+@media (hover:none){.flip-inner{transition:none;}.flip-card:active .flip-inner{transform:rotateY(180deg);}}
+
+.museum{background:var(--ink);color:var(--paper-2);border-top:none;position:relative;overflow:hidden;}
+.museum::before{
+  content:'';position:absolute;bottom:-15%;left:-8%;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(158,27,27,.14),transparent 70%);pointer-events:none;z-index:0;
+}
+.museum .wrap-wide{position:relative;z-index:1;}
+.museum .eyebrow{color:var(--red);}
+.museum h2{color:var(--paper);}
+.exhibit-list{border-top:1px solid #2c2b28;}
+.exhibit{border-bottom:1px solid #2c2b28;}
+.exhibit-head{display:grid;grid-template-columns:52px 1fr 24px;gap:24px;padding:28px 0;align-items:start;cursor:pointer;}
+.exhibit .ex-num{
+  font-size:11px;color:#c9c7c1;font-family:var(--mono);
+  width:30px;height:26px;display:inline-flex;align-items:center;justify-content:center;
+  position:relative;transform:rotate(3deg);margin-top:2px;
+}
+.exhibit .ex-num::before{
+  content:'';position:absolute;inset:0;border:2.5px dashed rgba(158,27,27,.6);border-radius:60% 40% 55% 45%/50% 60% 40% 55%;
+  filter:url(#crayonRough);
+}
+.exhibit h4{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:6px;color:var(--paper);}
+.exhibit-head p{font-size:17px;color:#a6a49d;max-width:58ch;line-height:1.75;}
+.exhibit-chevron{font-size:20px;color:#8c8a84;transition:transform .25s ease;padding-top:4px;font-family:var(--mono);}
+.exhibit.open .exhibit-chevron{transform:rotate(45deg);}
+.exhibit-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.exhibit.open .exhibit-body{max-height:420px;}
+.exhibit-body-inner{padding:0 0 32px 76px;font-size:17px;color:#c1bfb8;max-width:62ch;line-height:1.75;}
+.exhibit-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--red);margin-top:16px;text-decoration:none;border-bottom:1px solid rgba(158,27,27,.4);padding-bottom:2px;transition:.15s;}
+.exhibit-link:hover{border-color:var(--red);}
+@media (max-width:640px){.exhibit-head{grid-template-columns:34px 1fr 20px;}.exhibit-body-inner{padding-left:46px;}}
+
+.experiments{background:var(--paper-2);}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px;}
+.exp-card{background:var(--paper);padding:30px;transition:transform .2s ease,box-shadow .2s ease;position:relative;z-index:1;}
+.exp-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.08);z-index:2;}
+.exp-card h4{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:12px;}
+.exp-status{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;margin-bottom:16px;border:1px solid var(--line);color:var(--ink-dim);}
+.exp-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink-dim);}
+.exp-status.running::before{background:#1a8a4a;}
+.exp-status.recruiting::before{background:var(--red);}
+.exp-status.pilot::before{background:var(--ink);}
+.exp-card p{font-size:17px;color:var(--ink-dim);line-height:1.75;}
+
+.exp-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.exp-table{width:100%;border-collapse:collapse;margin-top:32px;font-size:14px;min-width:520px;}
+.exp-table th,.exp-table td{border:1px solid var(--line);padding:14px 18px;text-align:left;}
+.exp-table th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:400;}
+.exp-table td.better{color:var(--red);font-weight:700;}
+.exp-meta{display:flex;gap:40px;flex-wrap:wrap;margin:32px 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);}
+
+.procedure{border-top:1px solid var(--line);margin:8px 0 40px;}
+.procedure-step{display:flex;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:flex-start;}
+.procedure-step .ps-num{
+  font-family:var(--mono);font-size:11px;color:var(--red);width:32px;height:28px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;position:relative;transform:rotate(-3deg);margin-top:2px;
+}
+.procedure-step .ps-num::before{
+  content:'';position:absolute;inset:0;border:2px dashed rgba(158,27,27,.55);
+  border-radius:60% 40% 55% 45%/50% 60% 40% 55%;filter:url(#crayonRough);
+}
+.procedure-step h4{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:4px;}
+.procedure-step p{font-size:15px;color:var(--ink-dim);line-height:1.65;max-width:62ch;}
+
+.exp-chart{margin:44px 0 8px;}
+.exp-chart-row{margin-bottom:14px;}
+.exp-chart-label{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+.exp-chart-track{height:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+.exp-chart-fill{height:100%;background:var(--ink-dim);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1);}
+.exp-chart-fill.better{background:var(--red);}
+.exp-chart-legend{display:flex;gap:22px;margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em;}
+.exp-chart-legend span{display:inline-flex;align-items:center;gap:7px;}
+.exp-chart-legend .dot{width:9px;height:9px;border-radius:50%;background:var(--ink-dim);display:inline-block;}
+.exp-chart-legend .dot.better{background:var(--red);}
+
+.exp-limits{border:1px solid var(--line);background:var(--paper-2);
+  background-image:radial-gradient(circle, rgba(15,15,14,.09) 1.4px, transparent 1.4px);
+  background-size:18px 18px;padding:40px 34px;margin-top:44px;}
+.exp-limits h5{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.exp-limits-sub{font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-bottom:28px;}
+.exp-limits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 26px;margin-bottom:36px;}
+.exp-limit-card{
+  position:relative;background:var(--paper);border:1px solid var(--line);
+  box-shadow:0 14px 26px -16px rgba(0,0,0,.4);padding:26px 20px 20px;transform:rotate(var(--r,-1deg));
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.exp-limit-card:hover{transform:rotate(0deg) translateY(-3px);box-shadow:0 20px 34px -16px rgba(0,0,0,.45);}
+.exp-limit-card:nth-child(1){--r:-1.8deg;}
+.exp-limit-card:nth-child(2){--r:1.3deg;}
+.exp-limit-card:nth-child(3){--r:-1.1deg;}
+.exp-limit-card:nth-child(4){--r:1.7deg;}
+.exp-limit-card:nth-child(5){--r:-1.4deg;}
+.exp-limit-card:nth-child(6){--r:1.1deg;}
+.exp-limit-card::before{
+  content:'';position:absolute;top:-11px;left:50%;width:58px;height:22px;
+  transform:translateX(-50%) rotate(-4deg);
+  background:rgba(245,212,68,.65);border:1px solid rgba(0,0,0,.04);
+  box-shadow:0 2px 4px rgba(0,0,0,.12);
+}
+.elc-num{
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);
+  width:34px;height:30px;display:inline-flex;align-items:center;justify-content:center;
+  position:relative;margin-bottom:10px;
+}
+.elc-num.elc-none{width:56px;font-size:10px;letter-spacing:.03em;text-transform:uppercase;}
+.elc-status{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:5px 12px;border-radius:12px;margin-bottom:14px;}
+.elc-status-warn{background:var(--red-tint);color:var(--red);border:1px solid rgba(158,27,27,.3);}
+.exp-limits-ftr{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);font-style:normal;margin:0 0 20px;}
+.elc-num::before{
+  content:'';position:absolute;inset:0;border:2px dashed rgba(158,27,27,.55);
+  border-radius:60% 40% 55% 45%/50% 60% 40% 55%;filter:url(#crayonRough);
+}
+.elc-label{display:block;font-family:var(--display);font-size:14.5px;font-weight:700;color:var(--ink);margin:0 0 10px;line-height:1.3;}
+.exp-limit-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.55;margin:0;}
+.exp-limits-next{font-size:14px;color:var(--ink-dim);line-height:1.6;margin:0;padding-top:18px;border-top:1px solid var(--line);}
+@media (max-width:640px){
+  .exp-limits{padding:26px 18px;}
+  .exp-limits-grid{grid-template-columns:1fr;gap:24px;}
+  .procedure-step{gap:16px;padding:18px 0;}
+  .procedure-step h4{font-size:16px;}
+  .procedure-step p{font-size:14px;}
+}
+
+.exp-live{border:1px solid var(--line);margin-top:16px;}
+.exp-live-h{font-family:var(--display);font-size:22px;font-weight:700;padding:0 28px;margin-top:2px;}
+.exp-live-eyebrow::after{margin-top:4px !important;}
+.exp-live-sub{font-size:14.5px;color:var(--ink-dim);padding:0 28px;margin:8px 0 0;max-width:60ch;line-height:1.6;}
+.exp-live-stage{padding:28px;}
+.exp-live-start{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--paper);background:var(--ink);border:none;padding:14px 26px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:background .2s ease;
+}
+.exp-live-start:hover{background:var(--red);}
+.exp-live-start .arrow{transition:transform .2s ease;}
+.exp-live-start:hover .arrow{transform:translateX(3px);}
+
+.exp-live-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink-dim);margin-bottom:16px;}
+.exp-live-timer{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:700;float:right;}
+.exp-live-clause{font-family:var(--legal);font-size:17px;line-height:1.8;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line);padding:22px 24px;margin-bottom:22px;clear:both;}
+.exp-live-next{
+  font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink);background:transparent;border:1.5px solid var(--ink);padding:12px 22px;cursor:pointer;
+  transition:.2s ease;
+}
+.exp-live-next:hover{background:var(--ink);color:var(--paper);}
+.exp-live-q{font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:16px;}
+.exp-live-opts{display:flex;flex-direction:column;gap:10px;}
+.exp-live-opt{
+  text-align:left;font-family:var(--sans);font-size:15px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);padding:14px 18px;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.exp-live-opt:hover{background:var(--paper-2);border-color:var(--ink-dim);}
+.exp-live-result{padding:4px 0 0;}
+.exp-live-verdict{font-family:var(--display);font-weight:800;font-size:22px;margin-bottom:6px;}
+.exp-live-verdict.correct{color:var(--red);}
+.exp-live-verdict.wrong{color:var(--ink-dim);}
+.exp-live-compare{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0;}
+.exp-live-compare-cell{background:var(--paper);flex:1;padding:16px 18px;}
+.exp-live-compare-cell b{display:block;font-family:var(--display);font-size:24px;font-weight:800;}
+.exp-live-compare-cell span{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em;}
+.exp-live-note{font-size:14px;color:var(--ink-dim);line-height:1.6;max-width:60ch;}
+.exp-live-restart{margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);background:none;border:none;text-decoration:underline;cursor:pointer;padding:0;}
+@media (max-width:640px){
+  .exp-live-h,.exp-live-sub{padding:0 18px;}
+  .exp-live > .eyebrow{margin:20px 0 0 18px !important;}
+  .exp-live-stage{padding:18px;}
+  .exp-live-compare{flex-direction:column;}
+}
+.exp-meta b{color:var(--ink);display:block;font-size:22px;font-family:var(--display);font-weight:600;}
+
+.about-teaser{display:grid;grid-template-columns:100px 1fr;gap:32px;align-items:start;margin-top:32px;}
+.about-teaser h4{font-family:var(--display);font-size:19px;font-weight:800;margin-bottom:6px;}
+.about-teaser .role{font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-bottom:14px;text-transform:uppercase;letter-spacing:.03em;}
+.about-teaser p{font-size:16px;color:var(--ink-dim);max-width:60ch;line-height:1.7;margin-bottom:16px;}
+@media (max-width:520px){.about-teaser{grid-template-columns:1fr;}}
+.researcher-statement{
+  font-family:var(--sans);font-weight:600;font-style:normal;
+  font-size:clamp(20px,2.5vw,25px);line-height:1.5;color:var(--ink);
+  max-width:44ch;margin:8px 0 40px;padding-bottom:36px;border-bottom:1px solid var(--line);
+}
+.qmark-mini{
+  display:inline-block;font-family:'Kalam',cursive;font-weight:700;color:var(--red);
+  margin-left:3px;animation:qMiniBob 2.6s ease-in-out infinite;
+}
+@keyframes qMiniBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+@media (prefers-reduced-motion: reduce){.qmark-mini{animation:none;}}
+.crayon-underline{position:relative;font-style:normal;}
+.crayon-underline::after{
+  content:'';position:absolute;left:-2%;right:-2%;bottom:-4px;height:8px;
+  background-repeat:no-repeat;background-size:100% 100%;filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2,6 C25,1 45,10 70,5 C95,0.5 120,9 148,5' stroke='%239e1b1b' stroke-width='4.5' fill='none' stroke-linecap='round' opacity='0.75'/%3E%3C/svg%3E");
+}
+.researcher{display:grid;grid-template-columns:110px 1fr;gap:36px;align-items:start;margin-top:24px;}
+.researcher-mark{width:84px;height:84px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;font-weight:600;background:var(--paper);}
+.researcher h4{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:6px;}
+.researcher .role{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin-bottom:16px;text-transform:uppercase;letter-spacing:.03em;}
+.researcher-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.rbadge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:6px 12px;border-radius:14px;color:var(--ink-dim);}
+.rbadge svg{width:13px;height:13px;flex-shrink:0;opacity:.75;}
+@media (max-width:520px){.researcher{grid-template-columns:1fr;}}
+@media (max-width:640px){
+  .researcher-statement{max-width:none;}
+  .researcher-mark{width:60px;height:60px;font-size:19px;}
+}
+
+.closer{
+  text-align:center;padding:64px 24px 76px;background:var(--paper);position:relative;
+}
+.closer .eyebrow{text-align:center;}
+.closer-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;}
+.closer-rule{width:56px;height:2px;background:var(--red);margin:0 auto 28px;}
+
+.closer-quote{
+  font-family:var(--display);font-size:clamp(30px,5.2vw,52px);font-weight:800;letter-spacing:-0.015em;
+  max-width:19ch;margin:0 auto 34px;line-height:1.5;color:var(--ink);
+  opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease;
+}
+.closer-quote.in{opacity:1;transform:translateY(0);}
+
+.closer-cite{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
+  opacity:0;transition:opacity .8s ease .2s;display:block;margin-bottom:8px;
+}
+.closer-quote.in ~ .closer-cite{opacity:1;}
+.closer-note{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);opacity:.7;
+  opacity:0;transition:opacity .8s ease .3s;
+}
+.closer-quote.in ~ .closer-note{opacity:.7;}
+
+.pulse-widget{margin-bottom:0;width:100%;max-width:760px;}
+
+.stat-bridge{margin-bottom:56px;}
+.stat-bridge .eyebrow{text-align:center;}
+.stat-bridge .eyebrow::after{display:none;}
+
+.project-intro{margin-bottom:60px;}
+.project-intro .eyebrow{text-align:center;}
+.project-intro .eyebrow::after{display:none;}
+.project-intro-text{font-family:var(--sans);font-size:17px;line-height:1.8;color:var(--ink-dim);
+  max-width:62ch;margin:0 auto;text-align:justify;text-justify:inter-word;}
+.project-intro-text .crayon-underline{color:var(--ink);font-weight:600;}
+@media (max-width:640px){
+  .project-intro{margin-bottom:40px;}
+  .project-intro-text{font-size:15px;line-height:1.75;}
+}
+.stat-bridge-row{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,40px);margin-top:6px;}
+.stat-bridge-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.stat-bridge-value{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,96px);line-height:1;letter-spacing:-0.02em;}
+.stat-bridge-value small{font-size:0.42em;font-weight:700;margin-left:1px;}
+.stat-bridge-value.stat-bad{color:var(--ink-dim);}
+.stat-bridge-value.stat-good{color:var(--red);}
+.stat-bridge-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-align:center;max-width:14ch;}
+.stat-bridge-arrow{color:var(--ink-dim);flex-shrink:0;width:clamp(30px,4vw,52px);height:auto;}
+.stat-bridge-caption{font-size:15px;line-height:1.65;color:var(--ink-dim);max-width:52ch;margin:26px auto 0;text-align:center;}
+.stat-bridge-caption a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--red);font-weight:600;}
+.stat-bridge-caption a:hover{color:var(--red);}
+@media (max-width:640px){
+  .stat-bridge{margin-bottom:40px;}
+  .stat-bridge-row{gap:14px;}
+  .stat-bridge-arrow{transform:rotate(90deg);}
+}
+.crayon-underline-blue{position:relative;font-style:normal;color:var(--ink);font-weight:600;}
+.crayon-underline-blue::after{
+  content:'';position:absolute;left:-3%;right:-3%;bottom:-4px;height:8px;
+  background-repeat:no-repeat;background-size:100% 100%;filter:url(#crayonRough);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2,6 C25,1 45,10 70,5 C95,0.5 120,9 148,5' stroke='%231d4ed8' stroke-width='4.5' fill='none' stroke-linecap='round' opacity='0.75'/%3E%3C/svg%3E");
+}
+.bridge-out{margin-top:40px;padding-top:34px;border-top:1px solid var(--line);}
+.bridge-out p{font-size:15px;line-height:1.6;color:var(--ink-dim);max-width:52ch;margin:0 auto 26px;text-align:center;}
+.bridge-out .crayon-underline::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2,6 C25,1 45,10 70,5 C95,0.5 120,9 148,5' stroke='%23f5d444' stroke-width='6' fill='none' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E");
+}
+.bridge-out .crayon-underline{color:var(--ink);font-weight:600;}
+
+.crayon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 32px;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink);transform:rotate(-0.6deg);transition:color .2s ease;
+}
+.crayon-btn-outline{position:absolute;inset:0;overflow:visible;pointer-events:none;}
+.crayon-btn-outline path{fill:none;stroke:var(--blue);stroke-linecap:round;stroke-linejoin:round;filter:url(#crayonRough);}
+.crayon-btn-outline .pass1{stroke-width:3.4;stroke-dasharray:560;stroke-dashoffset:560;opacity:.9;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .25s;}
+.crayon-btn-outline .pass2{stroke-width:2.2;stroke-dasharray:560;stroke-dashoffset:560;opacity:.4;mix-blend-mode:multiply;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .5s;}
+.crayon-btn.in .crayon-btn-outline path{stroke-dashoffset:0;}
+.crayon-btn-text{position:relative;z-index:1;}
+.crayon-btn .arrow-icon{position:relative;z-index:1;transition:transform .2s ease;}
+.crayon-btn:hover{color:var(--blue);}
+.crayon-btn:hover .arrow-icon{transform:translateX(4px);}
+.crayon-btn:hover .crayon-btn-outline path{stroke:var(--red);}
+.pulse-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);text-align:center;margin-bottom:14px;}
+.pulse-viewport{position:relative;height:80px;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -28px rgba(0,0,0,.25);}
+.pulse-amp{height:100%;transition:transform .45s ease;transform-origin:50% 50%;transform:scaleY(1);}
+.pulse-amp.mode-anxious{transform:scaleY(1.9);}
+.pulse-amp.mode-calm{transform:scaleY(.5);}
+.pulse-scroll{height:100%;width:1200px;animation:pulseScroll 3.6s linear infinite;}
+.pulse-scroll.speed-fast{animation-duration:1.1s;}
+.pulse-scroll.speed-slow{animation-duration:5.5s;}
+.pulse-scroll svg{height:100%;width:100%;display:block;}
+.pulse-scroll path{fill:none;stroke:var(--ink);stroke-width:2;transition:stroke .4s ease;vector-effect:non-scaling-stroke;}
+.pulse-scroll.mode-anxious path{stroke:var(--red);}
+.pulse-scroll.mode-calm path{stroke:#8a9a8f;}
+@keyframes pulseScroll{from{transform:translateX(0);}to{transform:translateX(-600px);}}
+.pulse-readout{position:absolute;top:8px;left:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:2px;}
+.pulse-docs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px;}
+.pulse-doc{background:var(--paper);padding:20px 22px;position:relative;transition:background .25s ease;cursor:default;}
+.pulse-doc:hover{background:var(--paper-2);}
+.pulse-doc-tag{position:absolute;top:12px;right:16px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
+.tag-before{background:var(--paper-2);color:var(--ink-dim);border:1px solid var(--line);}
+.tag-after{background:var(--yellow-tint);color:var(--ink);}
+#pulseDocLegal p{font-family:var(--display);font-size:14.5px;line-height:1.6;color:var(--ink-dim);margin-top:20px;}
+#pulseDocHuman p{font-family:var(--display);font-size:14.5px;line-height:1.6;color:var(--ink);margin-top:20px;}
+@media (max-width:640px){
+  .pulse-docs{grid-template-columns:1fr;}
+}
+
+.redact-wrap{position:relative;max-width:640px;text-align:center;padding-top:8px;}
+.redact-quote{font-family:var(--display);font-weight:600;font-size:clamp(22px,3.6vw,32px);line-height:1.4;color:var(--ink);margin:0;}
+.rdw{position:relative;display:inline-block;color:transparent;transition:color .05s linear;}
+.rdw::before{content:"";position:absolute;inset:-2px -3px;background:var(--ink);border-radius:1px;transform:scaleX(1);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.15,1);}
+.redact-wrap.declassified .rdw{color:var(--ink);transition:color 0s linear .35s;}
+.redact-wrap.declassified .rdw::before{transform:scaleX(0);}
+.redact-wrap .rdw:nth-child(1)::before{transition-delay:.05s;}
+.redact-wrap .rdw:nth-child(2)::before{transition-delay:.11s;}
+.redact-wrap .rdw:nth-child(3)::before{transition-delay:.17s;}
+.redact-wrap .rdw:nth-child(4)::before{transition-delay:.23s;}
+.redact-wrap .rdw:nth-child(5)::before{transition-delay:.29s;}
+.redact-wrap .rdw:nth-child(6)::before{transition-delay:.35s;}
+.redact-wrap .rdw:nth-child(7)::before{transition-delay:.41s;}
+.redact-wrap .rdw:nth-child(8)::before{transition-delay:.47s;}
+.redact-wrap .rdw:nth-child(9)::before{transition-delay:.53s;}
+.redact-wrap .rdw:nth-child(10)::before{transition-delay:.59s;}
+.redact-wrap .rdw:nth-child(11)::before{transition-delay:.65s;}
+.declassify-btn{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:none;padding:10px 22px;border-radius:2px;cursor:pointer;transition:background .25s ease,transform .15s ease;}
+.declassify-btn:hover{background:var(--red);}
+.declassify-btn:active{transform:scale(.96);}
+.redact-wrap.declassified .declassify-btn{opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.stamp{position:absolute;top:-6px;right:6px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:2.5px solid var(--red);padding:5px 12px;border-radius:3px;transform:rotate(-11deg) scale(2.4);opacity:0;transition:transform 0s,opacity 0s;pointer-events:none;}
+.redact-wrap.declassified .stamp{transform:rotate(-11deg) scale(1);opacity:1;transition:transform .5s cubic-bezier(.2,1.4,.4,1) .75s,opacity .15s ease .75s;}
+.redact-wrap .closer-cite{display:block;margin-top:22px;opacity:0;transition:opacity .5s ease .95s;}
+.redact-wrap.declassified .closer-cite{opacity:.75;}
+@media (max-width:560px){
+  .stamp{position:static;display:inline-block;margin-top:14px;transform:rotate(-6deg) scale(1.6)!important;}
+  .redact-wrap.declassified .stamp{transform:rotate(-6deg) scale(1)!important;}
+}
+
+.circle-wrap{position:relative;display:inline-block;padding:0 3px;cursor:help;}
+.crayon-circle{position:absolute;left:-9%;right:-9%;top:-16%;bottom:-12%;width:118%;height:128%;z-index:-1;overflow:visible;pointer-events:none;}
+.crayon-circle path{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round;filter:url(#crayonRough);}
+.crayon-circle .pass1{stroke-width:5;stroke-dasharray:640;stroke-dashoffset:640;opacity:.9;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .9s;}
+.crayon-circle .pass2{stroke-width:3.5;stroke-dasharray:640;stroke-dashoffset:640;opacity:.5;mix-blend-mode:multiply;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) 1.15s;}
+.closer-quote.in .crayon-circle path{stroke-dashoffset:0;}
+
+.circle-wrap .note-arrow{
+  position:absolute;top:50%;right:100%;width:60px;height:28px;
+  margin-right:2px;transform:translateY(-58%);overflow:visible;pointer-events:none;
+}
+.circle-wrap .note-arrow path{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round;filter:url(#crayonRough);}
+.circle-wrap .note-arrow .arrow-shaft{stroke-width:2.4;stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset .4s cubic-bezier(.2,.8,.2,1);}
+.circle-wrap .note-arrow .arrow-head{stroke-width:2.4;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .2s ease .34s;}
+.circle-wrap:hover .note-arrow .arrow-shaft,.circle-wrap:focus .note-arrow .arrow-shaft{stroke-dashoffset:0;}
+.circle-wrap:hover .note-arrow .arrow-head,.circle-wrap:focus .note-arrow .arrow-head{stroke-dashoffset:0;}
+.margin-note{
+  position:absolute;top:50%;right:calc(100% + 58px);width:140px;
+  transform:translateY(-50%) translateX(8px);
+  font-family:var(--display);font-style:italic;font-weight:600;font-size:14px;
+  color:var(--red);line-height:1.35;text-align:right;opacity:0;pointer-events:none;
+  transition:opacity .3s ease .3s,transform .3s ease .3s;
+}
+.margin-note.visible{opacity:1;transform:translateY(-50%) translateX(0);}
+@media (max-width:640px){
+  .circle-wrap .note-arrow{top:100%;right:auto;left:50%;margin-right:0;width:50px;height:24px;
+    transform:translateX(-50%) rotate(90deg) scale(.85);}
+  .margin-note{top:auto;bottom:auto;right:auto;left:50%;width:auto;max-width:220px;
+    margin-top:56px;text-align:center;transform:translateX(-50%) translateY(6px);}
+  .margin-note.visible{transform:translateX(-50%) translateY(0);}
+}
+footer{padding:34px 24px;text-align:center;border-top:1px solid var(--line);background:var(--paper-2);display:flex;justify-content:center;}
+.footer-inner{display:flex;align-items:center;justify-content:center;}
+.footer-inner .brand-mark-text{font-size:14px;}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* ============ MOBILE ============ */
+@media (max-width:640px){
+  .hli-cat-groups{grid-template-columns:1fr;gap:36px;}
+  .wrap,.wrap-wide{padding:0 18px;}
+
+  .tabnav-inner{padding:0 14px;}
+  .brand-mark{padding-right:10px;margin-right:6px;}
+  .brand-mark-text{font-size:11.5px;}
+  .tabnav-links a{padding:14px 11px;font-size:9.5px;}
+
+  .hero{padding:80px 16px 0;min-height:92vh;}
+  .hero-jargon span{font-size:8px;letter-spacing:.05em;padding:2px;}
+  .hero-logo-text .hlt-line1,.hero-logo-text .hlt-line2{font-size:clamp(38px,15vw,64px);}
+  .hero-subline{font-size:16px;max-width:30ch;margin-top:22px;}
+  .hero-scroll-cue{padding:20px 0 22px;}
+
+  .intro{padding:8px 16px 20px;}
+  .intro h1{font-size:clamp(28px,8vw,38px);line-height:1.18;}
+  .intro h1 .strike{white-space:nowrap;display:inline-block;}
+  .intro p.sub{font-size:15px;}
+  .intro-cta{margin-top:26px;}
+
+  .redesign-block{margin-top:36px;}
+  .redesign-bar{padding:12px 16px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .redesign-content{padding:20px 18px;}
+  .doc.legal p,.doc.human p{font-size:15px;}
+  .doc.human p.pull{font-size:19px;max-width:none;}
+  .redesign-caption{padding:0 18px 20px;font-size:10.5px;}
+
+  section{padding:64px 0;}
+  section.tight{padding:52px 0;}
+  .color-section{padding:56px 0;}
+  .demo{padding:56px 0;}
+  .eyebrow{font-size:10px;margin-bottom:14px;}
+  h2{font-size:clamp(24px,7.5vw,32px);max-width:none;margin-bottom:16px;}
+  .lede{font-size:15px;margin-bottom:30px;}
+
+  .board-meta{gap:22px 28px;padding-bottom:24px;}
+  .board-meta b{font-size:20px;}
+  .flip-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .flip-title{font-size:13px;}
+  .flip-num{font-size:11px;margin-bottom:8px;}
+
+  .origin-illus svg{max-width:100%;}
+  .prose p{font-size:15px;max-width:none;}
+  .prose p.pull{font-size:19px;max-width:none;}
+
+  .rt-box{padding:22px 18px;margin-top:26px;}
+  .rt-clause{font-size:16px;}
+
+  .question{font-size:17px;padding:20px 0;gap:14px;}
+
+  .venn-wrap{max-width:100%;}
+  .venn-label{font-size:9.5px;}
+  .venn-center{font-size:9.5px;}
+  .venn-detail-panel h4{font-size:17px;}
+  .venn-tags span{font-size:10px;padding:4px 9px;}
+
+  .stair-diagram{overflow-x:auto;}
+  .stair-label{font-size:10.5px;}
+  .stair-n{font-size:9.5px;}
+  .layer{padding:22px 0 22px 52px;}
+  .layer.linked,.layer:hover{padding-left:58px;}
+  .layer::before,.layer::after{width:28px;height:24px;top:22px;}
+  .layers::before{left:4px;width:20px;background-size:20px 90px;}
+  .layer h4{font-size:17px;}
+  .layer p{font-size:15px;max-width:none;}
+  .layer-icon{width:24px;height:24px;}
+
+  #ai h2{max-width:none;}
+  #ai .lede{font-size:15px;}
+
+  .color-stats{grid-template-columns:1fr 1fr;}
+  .color-stat{padding:16px 14px;}
+  .color-stat .num{font-size:24px;}
+  .use-cases{grid-template-columns:1fr;}
+  .color-body p.quote{font-size:19px;max-width:none;}
+
+  .demo-body{padding:22px 16px;font-size:15px;}
+  .demo-toolbar{padding:14px 16px;}
+  .swatch-btn{font-size:11px;padding:7px 12px;}
+  .demo-caption{padding:14px 16px 22px;}
+
+  .hli-tool{grid-template-columns:1fr;gap:30px;margin-top:30px;}
+  .hli-output{padding:20px;}
+  .hli-score-row span:first-child{font-size:40px;}
+  .hli-score-tagline{font-size:14.5px;}
+  .hli-verdict-text{font-size:16px;}
+  .hli-verdict-stats{gap:16px;}
+  .redesign-bar,.uploader-drop{padding:18px 14px;}
+  #uploaderText{font-size:11.5px;padding:12px;}
+
+  .exp-table{font-size:12px;}
+  .exp-table th,.exp-table td{padding:10px 10px;}
+  .exp-grid{grid-template-columns:1fr;}
+  .exp-meta{gap:22px;}
+
+  .about-teaser{grid-template-columns:1fr;gap:16px;}
+
+  .exhibit-head{grid-template-columns:28px 1fr 18px;gap:14px;padding:20px 0;}
+  .exhibit h4{font-size:16px;}
+  .exhibit-head p{font-size:14.5px;}
+  .exhibit-body-inner{padding-left:42px;font-size:14.5px;}
+  .exhibit-chevron{font-size:17px;}
+
+  .closer{padding:52px 18px 64px;}
+  .closer-heading{font-size:clamp(24px,8vw,32px);}
+
+  .cite{font-size:10.5px;}
+}
+
+@media (max-width:400px){
+  .flip-grid{grid-template-columns:1fr 1fr;}
+  .color-stats{grid-template-columns:1fr;}
+  .hero-logo-text .hlt-line1,.hero-logo-text .hlt-line2{font-size:clamp(32px,13vw,48px);}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;">
+  <defs>
+    <filter id="crayonRough" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="crayonRoughBig" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.4" numOctaves="2" seed="3" result="noise2"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise2" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div id="progress"></div>
+
+<nav class="tabnav" id="siteNav">
+  <div class="tabnav-inner">
+    <a href="#top" class="brand-mark" data-tab="top" aria-label="Making Law Human home"><span class="brand-mark-text">making law <em>human</em></span></a>
+    <div class="tabnav-links">
+    <a href="#top" data-tab="top" class="current">Home</a>
+    <a href="#origin" data-tab="origin">The Problem</a>
+    <a href="#experiment" data-tab="experiment">The Experiment</a>
+    <a href="#framework" data-tab="framework">The Framework</a>
+    <a href="#ai" data-tab="ai">The AI Question</a>
+    <a href="#colors" data-tab="colors">Color</a>
+    <a href="#index" data-tab="index">The Index</a>
+    <a href="#museum" data-tab="museum">Posts</a>
+    <a href="#researcher" data-tab="researcher">Researcher</a>
+    </div>
+  </div>
+</nav>
+
+<div class="tab-panel active" id="panel-top">
+<div class="hero" id="top">
+  <div class="hero-noise"></div>
+  <div class="hero-jargon" id="heroJargon">
+    <span style="left:5%;top:14%;" data-plain="Because" data-def="Used to introduce the reason a contract exists at all, right before the actual terms.">Whereas</span>
+    <span style="left:87%;top:12%;" data-plain="Cancelled" data-def="Treated as if it never legally existed in the first place.">Null and Void</span>
+    <span style="left:14%;top:80%;" data-plain="Act of God" data-def="An event outside anyone's control, like a flood or war, that excuses a party from performing.">Force Majeure</span>
+    <span style="left:80%;top:82%;" data-plain="Not allowed to do that" data-def="An act taken beyond the legal power granted to the person or entity doing it.">Ultra Vires</span>
+    <span style="left:38%;top:8%;" data-plain="Until now" data-def="Refers to everything that happened before this point in the document.">Heretofore</span>
+    <span style="left:55%;top:92%;" data-plain="Cover the cost if it goes wrong" data-def="A promise to compensate someone for loss or damage caused by a specified event.">Indemnify</span>
+    <span style="left:6%;top:46%;" data-plain="Fair pay for work done" data-def="Payment owed for services rendered, even without a formal contract price.">Quantum Meruit</span>
+    <span style="left:90%;top:46%;" data-plain="Do not be late" data-def="A deadline treated as strict; missing it can void the whole agreement.">Time Is of the Essence</span>
+    <span style="left:22%;top:26%;" data-plain="With necessary changes" data-def="Apply the same rule elsewhere, adjusting only what obviously needs to change.">Mutatis Mutandis</span>
+    <span style="left:70%;top:24%;" data-plain="Genuine" data-def="Done honestly and in good faith, without intent to deceive.">Bona Fide</span>
+    <span style="left:30%;top:66%;" data-plain="Following" data-def="Acting in accordance with a specific law, clause, or rule.">Pursuant To</span>
+    <span style="left:62%;top:68%;" data-plain="In this document" data-def="Refers back to this same contract or section, not any outside document.">Herein</span>
+    <span style="left:11%;top:60%;" data-plain="Mentioned earlier" data-def="Refers to something already defined or named earlier in the text.">Aforementioned</span>
+    <span style="left:82%;top:62%;" data-plain="Despite" data-def="This clause overrides any conflicting term written elsewhere in the document.">Notwithstanding</span>
+    <span style="left:46%;top:18%;" data-plain="Forever" data-def="An obligation or right with no fixed end date, it just keeps going.">In Perpetuity</span>
+    <span style="left:48%;top:80%;" data-plain="One of a kind" data-def="So unique that no existing legal category fully covers it.">Sui Generis</span>
+    <span style="left:3%;top:30%;" data-plain="Cannot go back on your word" data-def="You are legally barred from contradicting something you already said or did.">Estoppel</span>
+    <span style="left:93%;top:30%;" data-plain="In practice" data-def="True by conduct and outcome, even without formal legal recognition.">De Facto</span>
+    <span style="left:26%;top:92%;" data-plain="At first glance" data-def="Enough evidence to support a claim unless someone proves otherwise.">Prima Facie</span>
+    <span style="left:66%;top:10%;" data-plain="Buyer beware" data-def="The buyer takes the risk; the seller has no duty to point out defects.">Caveat Emptor</span>
+    <span style="left:16%;top:6%;" data-plain="By that fact itself">Ipso Facto</span>
+    <span style="left:73%;top:6%;" data-plain="In private, not open court">In Camera</span>
+    <span style="left:2%;top:70%;" data-plain="Already decided, cannot be reopened">Res Judicata</span>
+    <span style="left:95%;top:66%;" data-plain="With only one side present">Ex Parte</span>
+    <span style="left:8%;top:14%;" data-plain="Without which, not">Sine Qua Non</span>
+    <span style="left:57%;top:4%;" data-plain="Produce the body, in court">Habeas Corpus</span>
+    <span style="left:34%;top:44%;" data-plain="Friend of the court">Amicus Curiae</span>
+    <span style="left:75%;top:52%;" data-plain="Truth-telling, jury screening">Voir Dire</span>
+    <span style="left:18%;top:92%;" data-plain="By itself">Per Se</span>
+    <span style="left:88%;top:90%;" data-plain="Among other things">Inter Alia</span>
+    <span style="left:2%;top:88%;" data-plain="For this one purpose only">Ad Hoc</span>
+    <span style="left:96%;top:14%;" data-plain="Method of operating">Modus Operandi</span>
+    <span style="left:40%;top:96%;" data-plain="Right to bring a case">Locus Standi</span>
+  </div>
+  <div class="hero-logo-stage" id="heroStage">
+  <div class="hero-logo-video-wrap reveal" id="heroLogoWrap">
+      <div class="hero-logo-text">
+        <span class="hlt-line1" id="hltLine1">making law</span>
+        <span class="hlt-line2-wrap">
+          <span class="hlt-line2" id="hltLine2">human</span>
+          <svg class="hlt-scribble" id="hltScribble" viewBox="0 0 400 40" preserveAspectRatio="none">
+            <path d="M6,22 C60,10 110,32 165,16 C220,2 270,30 320,14 C350,4 375,20 394,12"/>
+          </svg>
+        </span>
+      </div>
+  </div>
+  </div>
+  <p class="hero-subline reveal" id="heroSubline"><span class="w">A</span> <span class="w">research</span> <span class="w">project</span> <span class="w">on</span> <span class="w">making</span> <span class="w">the</span> <span class="w">law</span> <span class="w"><strong>legible</strong></span> <span class="w">starting</span> <span class="w">with</span> <span class="w">the</span> <span class="w">fine</span> <span class="w">print</span> <span class="w">nobody</span> <span class="w">reads.</span></p>
+  <div class="hero-scroll-cue">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+  </div>
 </div>
-<div id="live" hidden><div class="ey"><span class="dot"></span>Live desk · Mon 30 Nov 2026</div><h1>Parliament, now.</h1>
-<div class="fl" id="floor"></div>
-<div class="lv"><div><div class="watch" id="watch"></div><p class="note">Sansad TV is the official broadcaster. Official streams usually refuse to be embedded in other sites, so this page links out unless you add a verified embed link in config.js.</p></div>
-<div class="sc"><div class="cap">LOK SABHA VOTE SCHEDULED IN</div><b id="vc">--</b><div class="cap" style="margin-top:6px">Tue 1 Dec, 4 PM IST per ANI. Could change.</div>
-<div class="cap">REPORTED SUPPORT: ~354</div><div class="bar"><i style="width:98.3%;background:var(--red)"></i></div><div class="cap">TWO-THIRDS IF ALL 540 VOTE: 360</div><div class="bar"><i style="width:100%;background:var(--fg)"></i></div><p class="note" style="margin-top:0">Estimates range from 345 to 354 and depend on rebel and unaligned MPs. Not an official count.</p></div></div>
-<h2 style="font-size:clamp(32px,5vw,64px)">Commentary.</h2><p class="note" style="margin-top:0">Compiled from named reports, newest first. Not a transcript: nobody here is watching the feed for you. When the sheet is connected, new entries appear within 30 seconds.</p>
-<div class="fl2" id="cats"></div><div id="cm"></div><p class="note" id="lupd"></p></div>
-<script src="config.js"></script><script src="data/states.js"></script><script src="data/content.js"></script><script src="app.js"></script></body></html>
+
+<div class="closer reveal" id="missionSection">
+  <div class="closer-inner">
+
+    <div class="project-intro reveal">
+      <span class="eyebrow">About This Project</span>
+      <p class="project-intro-text">Making Law Human began with a subscription agreement that took four readings to make sense of, and the person doing the reading was already a qualified advocate. It grew into a research project: reading contracts nobody else wants to, timing how long people actually take to get through one, testing whether real readers can explain what they just agreed to, and rebuilding the worst offenders from scratch to see if the same legal promise can survive being written for a human instead of a courtroom. <span class="crayon-underline">The numbers below are the first proof.</span></p>
+    </div>
+
+    <div class="stat-bridge reveal" id="statBridge">
+      <span class="eyebrow">The Difference, Measured</span>
+      <div class="stat-bridge-row">
+        <div class="stat-bridge-item">
+          <span class="stat-bridge-value stat-bad">42<small>%</small></span>
+          <span class="stat-bridge-label">Comprehension, as written</span>
+        </div>
+        <svg class="stat-bridge-arrow" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h50M38 3l14 9-14 9"/></svg>
+        <div class="stat-bridge-item">
+          <span class="stat-bridge-value stat-good">83<small>%</small></span>
+          <span class="stat-bridge-label">Comprehension, redesigned</span>
+        </div>
+      </div>
+      <p class="stat-bridge-caption">Same clause. Same legal substance. Only the words changed, tested on real readers in <a href="#experiment" data-tab="experiment">The Experiment</a>. Here is what that does to someone reading it, in real time.</p>
+    </div>
+
+    <div class="pulse-widget reveal" id="pulseWidget">
+      <div class="pulse-eyebrow">Hover each side. Watch your reading pulse.</div>
+
+      <div class="pulse-viewport">
+        <div class="pulse-amp" id="pulseAmp">
+          <div class="pulse-scroll" id="pulseScroll">
+            <svg id="pulseSvg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+              <path id="pulsePath"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="pulse-readout" id="pulseReadout">Reading pulse: normal</div>
+      </div>
+
+      <div class="pulse-docs">
+        <div class="pulse-doc" id="pulseDocLegal">
+          <span class="pulse-doc-tag tag-before">The fine print</span>
+          <p>The Company reserves the right, in its sole and absolute discretion, to modify, suspend, or discontinue any aspect of the Service at any time, without liability, and without obligation to provide notice to any user affected thereby.</p>
+        </div>
+        <div class="pulse-doc" id="pulseDocHuman">
+          <span class="pulse-doc-tag tag-after">Redesigned</span>
+          <p>We can change or shut down features whenever we need to. We will try to give you a heads up, but we are not always required to.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-out reveal">
+      <p>That was one clause. This year, you will click &ldquo;I Agree&rdquo; a few hundred times. You will not read <span class="crayon-underline">a single one</span> of them.</p>
+      <a href="#origin" data-tab="origin" class="crayon-btn reveal">
+        <svg class="crayon-btn-outline" viewBox="0 0 220 60" preserveAspectRatio="none">
+          <path class="pass1" d="M10,30 C8,10 50,3 110,3 C170,3 212,10 210,30 C212,50 170,57 110,57 C50,57 8,50 10,30 Z"/>
+          <path class="pass2" d="M12,29 C10,12 52,5 110,5 C168,5 210,12 208,29 C210,48 168,55 110,55 C52,55 10,48 12,29 Z"/>
+        </svg>
+        <span class="crayon-btn-text">Start with The Problem</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+  </div>
+</div>
+</div><!-- /panel-top -->
+
+<section id="origin" class="tab-panel tight">
+  <div class="intro">
+    <div class="intro-inner">
+      <h1 class="reveal">Nobody reads<br>the <span class="strike">terms and conditions</span>.<br>They read whatever we <mark>highlight for them.</mark></h1>
+      <p class="sub reveal">A research project on why law is unreadable by design, and what happens when someone actually sits down and redesigns it. Built from a year of field notes, by someone who has been angry about a contract more than once.</p>
+
+      <div class="highlight-teaser reveal" id="highlightTeaser">
+        <div class="ht-bar">
+          <span class="ht-bar-tab">Exhibit</span>
+          <span class="ht-bar-label">Clause 9.4 &middot; Termination</span>
+          <span class="ht-bar-tag">A real clause, lightly disguised</span>
+        </div>
+        <div class="ht-body"><p class="highlight-teaser-text" id="hlTeaserText"><span class="hl-word" data-tip="Nobody makes it this far, and nobody needs to.">Notwithstanding anything to the contrary contained herein and subject to the provisions of Schedule B,</span> <span class="hl-word hl-key" data-tip="This is the one sentence that actually matters. Everything else is scaffolding.">you can cancel any time, with no fee and no questions asked,</span> <span class="hl-word" data-tip="More scaffolding. Nobody's eyes make it here either.">provided that written notice is furnished in accordance with Section 9 hereof.</span></p>
+          <div class="ht-divider"></div>
+          <p class="highlight-teaser-hint"><span class="ht-hint-icon">&#9998;</span> Click a piece of that sentence. See what survives.</p>
+          <p class="highlight-teaser-note" id="hlTeaserNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap reveal" style="margin-top:56px;">
+    <span class="eyebrow">Try It Yourself</span>
+    <h2>Drag the word. Watch the dispute grow.</h2>
+    <p class="lede">"Reasonable time" is not a timeline, it is a guessing game. Two weeks to you. Six months to them. Move the slider to see how the same clause reads to two different parties.</p>
+    <div class="rt-box">
+      <div class="rt-clause">"Delivery shall occur within a <span class="fill" id="rtWord">reasonable time</span> of signing."</div>
+      <input type="range" id="rtSlider" min="0" max="100" value="15">
+      <div class="rt-labels"><span>2 weeks</span><span>6 months</span></div>
+      <div class="rt-meter"><div class="rt-meter-fill" id="rtFill"></div></div>
+      <div class="rt-meter-label" id="rtLabel">Dispute likelihood: low. Both sides roughly agree what "reasonable" means here.</div>
+    </div>
+  </div>
+
+  <div class="wrap reveal" style="margin-top:88px;">
+    <span class="eyebrow">The Project Asks, It Does Not Answer</span>
+    <h2>Every question becomes a research path.</h2>
+    <div class="questions">
+      <div class="question"><span>01</span>Why do contracts hide the most important sentence?</div>
+      <div class="question"><span>02</span>Why does &ldquo;reasonable time&rdquo; create unreasonable disputes?</div>
+      <div class="question"><span>03</span>Can color reduce legal anxiety?</div>
+      <div class="question"><span>04</span>Why are people scared to ask lawyers questions?</div>
+      <div class="question"><span>05</span>Can AI draft empathy?</div>
+    </div>
+  </div>
+
+  <div class="wrap reveal" style="margin-top:88px;">
+    <span class="eyebrow">The Problem</span>
+    <div class="redesign-block reveal">
+      <div class="redesign-bar">
+        <span class="filetitle">Same clause, two documents</span>
+        <div class="toggle">
+          <button id="btnLegal" class="active">As Written</button>
+          <button id="btnHuman">Redesigned</button>
+        </div>
+      </div>
+      <div class="redesign-content">
+        <div class="doc legal" id="docBlock">
+          <div class="doc-head">Clause 16.2(a) Software Integration and Warranty Disclaimer</div>
+          <p><span class="doc-clause-num">16.2(a)</span> Notwithstanding anything to the contrary contained herein, the Licensor makes no representation, warranty, or guarantee, whether express or implied, that the Licensed Software shall be compatible, interoperable, or otherwise capable of integration with any hardware, equipment, or peripheral device not expressly manufactured, licensed, or authorized by Licensor or its designated affiliates, and any such compatibility, where it may incidentally occur, shall not be construed as creating any obligation, warranty, or continuing duty on the part of the Licensor whatsoever.</p>
+          <p><span class="doc-clause-num">16.2(b)</span> Licensee acknowledges and agrees that integration is expressly limited to hardware bearing the Licensor's registered trademark, and that any attempt to utilize the Licensed Software in conjunction with third party or non-conforming equipment is undertaken entirely at Licensee's own risk, cost, and expense, and Licensor shall bear no liability, financial or otherwise, arising therefrom, including but not limited to any claim for refund, however such claim may be characterized.</p>
+        </div>
+        <div class="doc human" id="docBlockHuman" style="display:none;">
+          <div class="doc-head">What this actually means</div>
+          <p>This software <mark>only works with our own equipment.</mark> If you own a different brand, it will not connect, and we already know that.</p>
+          <p>If it breaks with other equipment, that is expected, not a malfunction, and you will not get a refund for finding that out.</p>
+          <p>We are telling you this now, clearly, so you can check your equipment before you buy, not after.</p>
+        </div>
+      </div>
+      <div class="redesign-caption">// same legal substance. one version was written to protect the company from you. the other was written to actually reach you.</div>
+    </div>
+
+    <div class="origin-illus">
+      <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels: signing up, nothing works, the buried clause">
+        <g>
+          <rect x="0" y="10" width="180" height="150" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="18" y="55" width="70" height="46" rx="5" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="18" y="66" width="70" height="9" fill="var(--ink)" opacity=".7"/>
+          <circle cx="30" cy="90" r="4" fill="var(--red)"/>
+          <path d="M100 78h48M132 66l16 12-16 12" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="18" y="135" font-family="Space Mono, monospace" font-size="10" fill="var(--ink-dim)">3 clicks. $120.</text>
+          <text x="18" y="26" font-family="Space Mono, monospace" font-size="9" fill="var(--ink-dim)" letter-spacing="1">01 SIGN UP</text>
+        </g>
+        <g transform="translate(230,0)">
+          <rect x="0" y="10" width="180" height="150" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="55" cy="82" r="26" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M46 74l18 18M64 74l-18 18" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M100 82h48" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M132 70l16 12-16 12" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="18" y="135" font-family="Space Mono, monospace" font-size="10" fill="var(--ink-dim)">Nothing connects.</text>
+          <text x="18" y="26" font-family="Space Mono, monospace" font-size="9" fill="var(--ink-dim)" letter-spacing="1">02 NOTHING WORKS</text>
+        </g>
+        <g transform="translate(460,0)">
+          <rect x="0" y="10" width="180" height="150" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="20" y1="40" x2="140" y2="40" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <line x1="20" y1="55" x2="140" y2="55" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <rect x="16" y="66" width="128" height="16" fill="var(--red-tint)" id="hiRect2" opacity="0"/>
+          <line x1="20" y1="74" x2="140" y2="74" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="20" y1="90" x2="120" y2="90" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <circle cx="120" cy="74" r="26" fill="none" stroke="var(--ink)" stroke-width="2" id="loupe"/>
+          <line x1="139" y1="93" x2="158" y2="112" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" id="loupeHandle"/>
+          <text x="18" y="135" font-family="Space Mono, monospace" font-size="10" fill="var(--red)">Section 16. Buried.</text>
+          <text x="18" y="26" font-family="Space Mono, monospace" font-size="9" fill="var(--ink-dim)" letter-spacing="1">03 THE CLAUSE</text>
+        </g>
+      </svg>
+    </div>
+    <div class="prose">
+      <p>In 2025, I signed up for what looked like the solution to all my DJ problems: a premium music subscription promising seamless software integration. Three clicks and 120 dollars later, I had a year long subscription and was feeling pretty good about my life choices.</p>
+      <p>Until nothing worked.</p>
+      <p>After twenty minutes of rage Googling, I found it. Buried in section sixteen of the terms: integration limited to one specific brand of equipment. Mine was not that brand. Not even close.</p>
+      <p>The customer service rep asked if I had tried turning it off and on again, then delivered the real answer: it was clearly stated in the terms I agreed to. No refund. My 120 dollars, gone. My faith in the idea that anyone wrote those terms for me to actually read, also gone.</p>
+      <p>I watched a friend do the same thing with her own contract months later: hands up after the fifth "notwithstanding the foregoing," the leap from "I do not understand any of this" to "so my payment is due on the 15th" landing like a small act of relief, not a formality.</p>
+      <p>That failure produced a question, not just a complaint: if a legally valid clause can remain practically invisible to the person agreeing to it, where does the failure actually occur? The reader, the lawyer, or the document itself?</p>
+      <p>This project is an attempt to answer that question with something more durable than a strong opinion. What follows is the experiment, the framework it produced, and the open questions it has not resolved yet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experiment" class="tab-panel tight">
+  <div class="wrap reveal">
+    <span class="eyebrow">Experiment 001</span>
+    <h2>Clause comprehension, tested.</h2>
+    <p class="lede">Thirty participants, non-lawyers, were shown one of two versions of the same SaaS termination clause and asked to identify their own obligation under it, unprompted and against the clock.</p>
+    <div class="exp-meta">
+      <div><b>30</b>participants</div>
+      <div><b>2</b>conditions, between-subjects</div>
+      <div><b>3</b>measures: accuracy, time, confidence</div>
+    </div>
+
+    <div class="procedure">
+      <div class="procedure-step">
+        <span class="ps-num">01</span>
+        <div><h4>Recruit</h4><p>Thirty adults with no legal training or background were recruited through a personal and professional network, screened only to exclude anyone with formal legal education or contract-drafting experience.</p></div>
+      </div>
+      <div class="procedure-step">
+        <span class="ps-num">02</span>
+        <div><h4>Assign</h4><p>Each participant was randomly assigned to one of two between-subjects conditions: the clause as originally written, or the redesigned version carrying identical legal substance.</p></div>
+      </div>
+      <div class="procedure-step">
+        <span class="ps-num">03</span>
+        <div><h4>Present</h4><p>Participants read their assigned clause once, on a single screen, with no ability to scroll back or reread once they began answering.</p></div>
+      </div>
+      <div class="procedure-step">
+        <span class="ps-num">04</span>
+        <div><h4>Test</h4><p>Immediately after reading, each participant was asked, unprompted and against the clock, to state in their own words what they were obligated to do under the clause.</p></div>
+      </div>
+      <div class="procedure-step">
+        <span class="ps-num">05</span>
+        <div><h4>Score</h4><p>Answers were scored against a fixed rubric for correctness, timed from first view to submitted answer, and followed by a single self-reported confidence rating.</p></div>
+      </div>
+    </div>
+
+    <div class="exp-table-wrap"><table class="exp-table">
+      <thead><tr><th>Condition</th><th>Correctly identified obligation</th><th>Average time to answer</th><th>Self-reported confidence</th></tr></thead>
+      <tbody>
+        <tr><td>Original clause, as written</td><td>42%</td><td>2m 15s</td><td>Low</td></tr>
+        <tr><td>Redesigned clause, same substance</td><td class="better">83%</td><td class="better">58s</td><td class="better">High</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="exp-chart">
+      <span class="eyebrow" style="margin-top:40px;">Results, Visualized</span>
+      <div class="exp-chart-row">
+        <div class="exp-chart-label"><span>Correctly identified obligation</span><span>42%</span></div>
+        <div class="exp-chart-track"><div class="exp-chart-fill" style="width:42%;"></div></div>
+      </div>
+      <div class="exp-chart-row">
+        <div class="exp-chart-label"><span>&nbsp;</span><span>83%</span></div>
+        <div class="exp-chart-track"><div class="exp-chart-fill better" style="width:83%;"></div></div>
+      </div>
+      <div class="exp-chart-row" style="margin-top:32px;">
+        <div class="exp-chart-label"><span>Average time to answer</span><span>2m 15s</span></div>
+        <div class="exp-chart-track"><div class="exp-chart-fill" style="width:100%;"></div></div>
+      </div>
+      <div class="exp-chart-row">
+        <div class="exp-chart-label"><span>&nbsp;</span><span>58s</span></div>
+        <div class="exp-chart-track"><div class="exp-chart-fill better" style="width:43%;"></div></div>
+      </div>
+      <div class="exp-chart-legend"><span><i class="dot"></i>As written</span><span><i class="dot better"></i>Redesigned</span></div>
+    </div>
+
+    <div class="exp-limits">
+      <h5>Read Before You Cite This</h5>
+      <div class="exp-limits-sub">Five things pinned to the wall while this pilot was running</div>
+      <div class="exp-limits-grid">
+        <div class="exp-limit-card">
+          <span class="elc-num">6+</span>
+          <span class="elc-label">Dense clause types read by participants</span>
+          <p>Lease renewal terms, SaaS termination clauses, indemnity provisions, warranty disclaimers, all pulled from real agreements. The 42/83 numbers above come from the termination clause specifically, the rest are still being scored.</p>
+        </div>
+        <div class="exp-limit-card">
+          <span class="elc-num">1</span>
+          <span class="elc-label">Person scoring every answer</span>
+          <p>One rubric, one afternoon, no second rater checking the calls. If they had a bad day, so did the data.</p>
+        </div>
+        <div class="exp-limit-card">
+          <span class="elc-num">30</span>
+          <span class="elc-label">People, not a population</span>
+          <p>Reachable through one person's network, not randomly sampled. A different thirty could land somewhere else entirely.</p>
+        </div>
+        <div class="exp-limit-card">
+          <span class="elc-status elc-status-warn">Self-scored</span>
+          <span class="elc-label">Confidence was not independently checked</span>
+          <p>"High confidence" means the participant felt sure. Several still could not state their own obligation. Nobody cross-checked that feeling against a second measure.</p>
+        </div>
+        <div class="exp-limit-card">
+          <span class="elc-status elc-status-warn">Pilot stage</span>
+          <span class="elc-label">Not pre-registered, compensation undisclosed</span>
+          <p>This is a first pass, not a finding. The 42% to 83% jump is real, in this one pilot, on this one clause, but no effect size has been calculated yet.</p>
+        </div>
+        <div class="exp-limit-card">
+          <span class="elc-status elc-status-warn">Unsupervised</span>
+          <span class="elc-label">No facilitator present during testing</span>
+          <p>Every session ran online, against a timer, with nobody watching. If a participant got distracted, reread the screen, or quietly gave up, that was not caught.</p>
+        </div>
+      </div>
+      <p class="exp-limits-ftr">Everything above happened as described, this is a record of what the pilot did <i>not</i> yet control for.</p>
+      <p class="exp-limits-next">Next: scoring the lease, indemnity, and warranty clauses the same way this termination clause was scored, with a larger sample and a second rater checking every call, is one of the open experiments listed under <span class="crayon-underline">Posts</span>.</p>
+    </div>
+
+    <div class="exp-live reveal" id="expLive">
+      <span class="eyebrow exp-live-eyebrow" style="margin:28px 0 0 28px;">Try It Yourself</span>
+      <h3 class="exp-live-h">Take the actual test.</h3>
+      <p class="exp-live-sub">You'll be randomly assigned one of the two conditions above, exactly like a real participant. Read the clause once, then answer.</p>
+      <div class="exp-live-stage" id="expStage">
+        <button class="exp-live-start" id="expStart" type="button">Start the test <span class="arrow">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tab-panel" id="panel-framework">
+<section id="disciplines">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">Not Topics. Disciplines.</span>
+    <h2>The work keeps falling into the same four rooms.</h2>
+    <p class="lede">Every experiment on this page belongs to one of four fields at once, usually all four. Click a circle.</p>
+    <div class="rooms-intro">
+      <p>None of these were chosen in advance. They are just where the questions this project keeps asking happen to already have names, literatures, and decades of prior work attached to them. Most legal design writing picks one field and stays there. The premise here is that a document fails or succeeds at the intersection of all four, not inside any single one of them, which is why the diagram below overlaps instead of separates.</p>
+    </div>
+    <div class="venn-wrap">
+      <svg viewBox="0 0 640 480" class="venn-svg" id="vennSvg">
+        <defs>
+          <radialGradient id="vennGradRed" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#c94040"/><stop offset="100%" stop-color="var(--red)"/>
+          </radialGradient>
+          <radialGradient id="vennGradGold" cx="65%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#e7ab3c"/><stop offset="100%" stop-color="var(--gold)"/>
+          </radialGradient>
+          <radialGradient id="vennGradOrange" cx="35%" cy="70%" r="75%">
+            <stop offset="0%" stop-color="#e07234"/><stop offset="100%" stop-color="var(--orange)"/>
+          </radialGradient>
+          <radialGradient id="vennGradBlue" cx="65%" cy="70%" r="75%">
+            <stop offset="0%" stop-color="#4d75e8"/><stop offset="100%" stop-color="var(--blue)"/>
+          </radialGradient>
+        </defs>
+        <circle class="venn-c" data-i="0" cx="250" cy="180" r="135"/>
+        <circle class="venn-c" data-i="1" cx="410" cy="180" r="135"/>
+        <circle class="venn-c" data-i="2" cx="250" cy="320" r="135"/>
+        <circle class="venn-c" data-i="3" cx="410" cy="320" r="135"/>
+        <text class="venn-label" data-i="0" x="192" y="145">Cognitive<tspan x="192" dy="17">Psychology</tspan></text>
+        <text class="venn-label" data-i="1" x="468" y="145">Human-Centered<tspan x="468" dy="17">Law</tspan></text>
+        <text class="venn-label" data-i="2" x="192" y="360">AI and Law</text>
+        <text class="venn-label" data-i="3" x="468" y="355">Behavioural<tspan x="468" dy="17">Law</tspan></text>
+        <text class="venn-center" x="330" y="252">THIS<tspan x="330" dy="17">PROJECT</tspan></text>
+      </svg>
+    </div>
+    <div class="venn-detail" id="vennDetail">
+      <div class="venn-detail-panel active" data-i="0">
+        <h4>Cognitive Psychology</h4>
+        <div class="venn-tags"><span>Color</span><span>Memory</span><span>Attention</span><span>Decision making</span><span>Cognitive load</span><span>Reading behaviour</span></div>
+      </div>
+      <div class="venn-detail-panel" data-i="1">
+        <h4>Human-Centered Law</h4>
+        <div class="venn-tags"><span>Contracts</span><span>Plain language</span><span>Visual hierarchy</span><span>Empathy</span><span>Trust</span></div>
+      </div>
+      <div class="venn-detail-panel" data-i="2">
+        <h4>AI and Law</h4>
+        <div class="venn-tags"><span>Human oversight</span><span>AI clauses</span><span>Risk allocation</span><span>Future of lawyers</span></div>
+      </div>
+      <div class="venn-detail-panel" data-i="3">
+        <h4>Behavioural Law</h4>
+        <div class="venn-tags"><span>Choice architecture</span><span>Defaults</span><span>Fear</span><span>Understanding</span><span>Compliance</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="framework">
+  <div class="wrap reveal">
+    <span class="eyebrow">The Human Law Framework</span>
+    <h2>Six layers a document has to survive.</h2>
+    <p class="lede">Every article, clause, and experiment this project produces gets tested against these six questions, in order. Hover a step.</p>
+    <div class="stair-diagram" id="stairDiagram">
+      <div class="stair-step" data-i="0" style="--h:70px;"><span class="stair-n">01</span><span class="stair-label">Notice</span></div>
+      <div class="stair-step" data-i="1" style="--h:102px;"><span class="stair-n">02</span><span class="stair-label">Understand</span></div>
+      <div class="stair-step" data-i="2" style="--h:134px;"><span class="stair-n">03</span><span class="stair-label">Trust</span></div>
+      <div class="stair-step" data-i="3" style="--h:166px;"><span class="stair-n">04</span><span class="stair-label">Decide</span></div>
+      <div class="stair-step" data-i="4" style="--h:198px;"><span class="stair-n">05</span><span class="stair-label">Remember</span></div>
+      <div class="stair-step" data-i="5" style="--h:230px;"><span class="stair-n">06</span><span class="stair-label">Comply</span></div>
+    </div>
+    <div class="layers" id="layersList">
+      <div class="layer" data-i="0"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><div><h4>Notice</h4><p>Can people find the information at all, before they even start reading?</p></div></div></div>
+      <div class="layer" data-i="1"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div><h4>Understand</h4><p>Once they find it, can they actually comprehend what it says?</p></div></div></div>
+      <div class="layer" data-i="2"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><div><h4>Trust</h4><p>Do they believe what it says, or does the document work against belief?</p></div></div></div>
+      <div class="layer" data-i="3"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h13M12 5l7 7-7 7"/></svg><div><h4>Decide</h4><p>Can they confidently act on what they now understand?</p></div></div></div>
+      <div class="layer" data-i="4"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><h4>Remember</h4><p>Will they still remember it tomorrow, when the decision actually matters?</p></div></div></div>
+      <div class="layer" data-i="5"><div class="layer-row"><svg class="layer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Comply</h4><p>Can they actually follow it, in practice, not just in theory?</p></div></div></div>
+    </div>
+  </div>
+</section>
+</div><!-- /panel-framework -->
+
+<section id="ai" class="tab-panel">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">The Central Question</span>
+    <h2 style="max-width:22ch;">Can AI generate a legally correct document that a human cannot understand?</h2>
+    <div class="gap-demo" style="margin:40px 0 44px;">
+      <div class="gap-demo-meters">
+        <div class="gap-meter">
+          <div class="gap-meter-head"><span>Legal validity</span><span class="gap-meter-num" id="gdValidNum">98%</span></div>
+          <div class="gap-meter-track"><div class="gap-meter-fill valid" id="gdValidFill" style="width:98%;"></div></div>
+        </div>
+        <div class="gap-meter">
+          <div class="gap-meter-head"><span>Human comprehension</span><span class="gap-meter-num" id="gdCompNum">91%</span></div>
+          <div class="gap-meter-track"><div class="gap-meter-fill comp" id="gdCompFill" style="width:91%;"></div></div>
+        </div>
+      </div>
+      <div class="gap-demo-clause" id="gdClause">Your landlord can end this agreement early if you break a rule, but must give written notice first.</div>
+      <div class="gap-demo-slider-row">
+        <span class="gap-demo-slider-label">Plain</span>
+        <input type="range" min="0" max="100" value="15" id="gdSlider" class="gap-demo-slider" aria-label="Clause density, from plain language to dense legal drafting">
+        <span class="gap-demo-slider-label">Dense legalese</span>
+      </div>
+      <p class="gap-demo-caption" id="gdCaption">Same clause, same enforceability. Drag the dial and watch what happens to the reader, not the law.</p>
+    </div>
+    <style>
+      .gap-demo{border:1px solid #3a3934;border-radius:6px;padding:28px 30px 26px;background:rgba(255,255,255,.02);}
+      .gap-demo-meters{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:22px;}
+      .gap-meter-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#a6a49d;margin-bottom:8px;}
+      .gap-meter-num{color:var(--paper);font-weight:700;}
+      .gap-meter-track{height:6px;border-radius:3px;background:#3a3934;overflow:hidden;}
+      .gap-meter-fill{height:100%;border-radius:3px;transition:width .35s cubic-bezier(.16,1,.3,1),background-color .35s;}
+      .gap-meter-fill.valid{background:#6ea86e;}
+      .gap-meter-fill.comp{background:var(--red);}
+      .gap-demo-clause{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.55;color:var(--paper);min-height:82px;padding:16px 18px;border-left:2px solid var(--red);background:rgba(255,255,255,.03);margin-bottom:20px;transition:opacity .25s;}
+      .gap-demo-slider-row{display:flex;align-items:center;gap:14px;}
+      .gap-demo-slider-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#8c8a84;white-space:nowrap;}
+      .gap-demo-slider{flex:1;-webkit-appearance:none;appearance:none;height:2px;background:#3a3934;border-radius:1px;outline:none;}
+      .gap-demo-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);cursor:pointer;}
+      .gap-demo-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:none;cursor:pointer;}
+      .gap-demo-caption{font-family:var(--mono);font-size:11.5px;color:#8c8a84;margin-top:16px;line-height:1.6;}
+    </style>
+    <script>
+      (function(){
+        var stages = [
+          {t:0,  valid:98, comp:91, text:"Your landlord can end this agreement early if you break a rule, but must give written notice first.", cap:"Plain drafting. Both scores are high, and they move together."},
+          {t:30, valid:97, comp:74, text:"The Lessor may, upon a material breach by the Lessee, terminate this Agreement prior to the stated Term, subject to prior written notice.", cap:"Validity barely moves. Comprehension already starts to slip."},
+          {t:60, valid:98, comp:47, text:"Notwithstanding anything to the contrary herein, Lessor reserves the right, in its sole discretion, to effectuate termination of the within Agreement upon the occurrence of a material breach, provided that prior written notice consistent with Section 9 shall have been furnished.", cap:"Still one valid clause. The reader is now doing legal translation work alone."},
+          {t:100, valid:99, comp:19, text:"Notwithstanding the foregoing, and without prejudice to any other right or remedy herein or otherwise available at law or in equity, Lessor may, in its sole and absolute discretion, upon the occurrence and continuation of any material breach hereunder not cured within the applicable cure period, if any, effectuate termination of the within Agreement, subject to and conditioned upon prior written notice delivered in accordance with the notice provisions set forth in Section 9 hereof.", cap:"100% enforceable. Nearly 0% understood on a first read. That gap is the research object."}
+        ];
+        function interp(v){
+          var lo=stages[0], hi=stages[stages.length-1];
+          for(var i=0;i<stages.length-1;i++){ if(v>=stages[i].t && v<=stages[i+1].t){lo=stages[i]; hi=stages[i+1]; break;} }
+          var span=(hi.t-lo.t)||1, f=(v-lo.t)/span;
+          return {
+            valid:Math.round(lo.valid+(hi.valid-lo.valid)*f),
+            comp:Math.round(lo.comp+(hi.comp-lo.comp)*f),
+            text: f<0.5 ? lo.text : hi.text,
+            cap: f<0.5 ? lo.cap : hi.cap
+          };
+        }
+        var slider=document.getElementById('gdSlider');
+        var validFill=document.getElementById('gdValidFill'), validNum=document.getElementById('gdValidNum');
+        var compFill=document.getElementById('gdCompFill'), compNum=document.getElementById('gdCompNum');
+        var clause=document.getElementById('gdClause'), caption=document.getElementById('gdCaption');
+        function render(){
+          var r=interp(Number(slider.value));
+          validFill.style.width=r.valid+'%'; validNum.textContent=r.valid+'%';
+          compFill.style.width=r.comp+'%'; compNum.textContent=r.comp+'%';
+          if(clause.textContent!==r.text){
+            clause.style.opacity=0;
+            setTimeout(function(){ clause.textContent=r.text; caption.textContent=r.cap; clause.style.opacity=1; },180);
+          }
+        }
+        slider.addEventListener('input', render);
+        render();
+      })();
+    </script>
+    <p class="lede" style="color:#a6a49d;max-width:62ch;">Most work at the intersection of AI and law asks whether a model can draft accurately. Accuracy is close to solved. The unexamined question is whether accuracy and comprehensibility are even the same axis, or whether a contract can be perfectly enforceable and perfectly opaque at the same time.</p>
+    <p style="font-family:var(--display);font-style:italic;font-weight:500;font-size:24px;max-width:24ch;line-height:1.45;margin-top:12px;color:var(--paper);">AI can draft a perfect contract. It will never know what it feels like to be on the other side of one.</p>
+    <p style="color:#a6a49d;font-size:15px;max-width:62ch;margin-top:22px;">This project treats that gap, between legal validity and human comprehension, as the actual research object. The Human Law Index below is a first attempt to measure it directly rather than assume a well-drafted clause and a well-understood clause are the same thing.</p>
+
+    <div class="ai-cancannot">
+      <div class="ai-cc-col ai-cc-can">
+        <span class="ai-cc-tag">What AI Is Actually Good At</span>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10003;</span>Drafting a clause that is legally valid, on the first try, in seconds.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10003;</span>Simplifying sentence structure and defining jargon, when it is explicitly asked to.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10003;</span>Generating dozens of alternate phrasings of the same clause for a human to compare.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10003;</span>Catching internal inconsistencies across a long document faster than any human reviewer.</div>
+      </div>
+      <div class="ai-cc-col ai-cc-cannot">
+        <span class="ai-cc-tag">What It Structurally Cannot Do</span>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10007;</span>Know whether a specific, anxious reader will actually believe what it just wrote.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10007;</span>Predict what a stressed human will still remember a week after reading it once.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10007;</span>Feel the real-world friction that makes a technically clear obligation hard to actually comply with.</div>
+        <div class="ai-cc-item"><span class="ai-cc-mark">&#10007;</span>Decide, on its own, that legal validity was never the only bar a document had to clear.</div>
+      </div>
+    </div>
+
+    <div class="ai-layers">
+      <span class="eyebrow" style="margin-top:56px;">Mapped Against The Framework</span>
+      <h3 class="ai-layers-h">Run the same six layers against an AI draft.</h3>
+      <p class="lede" style="color:#a6a49d;max-width:64ch;">The Human Law Framework on the Framework page was built to test any document, human-written or not. Here is where an AI-drafted clause tends to land on each layer.</p>
+      <div class="ai-layer-grid">
+        <div class="ai-layer-card ai-strong"><span class="al-n">01</span><h4>Notice</h4><span class="al-tag">Strong</span><p>Can bold key terms, add headers, flag sections automatically, if the prompt asks for it.</p></div>
+        <div class="ai-layer-card ai-strong"><span class="al-n">02</span><h4>Understand</h4><span class="al-tag">Strong</span><p>Can simplify sentence structure and define jargon on request, reliably and fast.</p></div>
+        <div class="ai-layer-card ai-weak"><span class="al-n">03</span><h4>Trust</h4><span class="al-tag">Weak</span><p>Cannot know if a specific reader, alone and confused at midnight, will believe what it wrote.</p></div>
+        <div class="ai-layer-card ai-mixed"><span class="al-n">04</span><h4>Decide</h4><span class="al-tag">Mixed</span><p>Can lay out the options clearly. Cannot know which one actually serves this reader's situation.</p></div>
+        <div class="ai-layer-card ai-weak"><span class="al-n">05</span><h4>Remember</h4><span class="al-tag">Weak</span><p>Has no model of what a stressed human retains a week later, only what reads clearly right now.</p></div>
+        <div class="ai-layer-card ai-mixed"><span class="al-n">06</span><h4>Comply</h4><span class="al-tag">Mixed</span><p>Can state the rule precisely. Cannot see the real-world friction that makes following it hard.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tab-panel" id="panel-colors">
+<section id="colors" class="color-section blue reveal">
+  <div class="wrap-wide">
+    <span class="eyebrow">Psychology of Color</span>
+    <h2>Blue. The quiet overachiever.</h2>
+    <p class="lede">Alert, emphasis, precision, inverted. Blue does the opposite of what people expect a "loud" color to do.</p>
+    <div class="color-swatch"><span class="chip blue"></span><span class="lbl">Blue</span></div>
+    <span class="pilot-tag">Pilot observation, not peer reviewed</span>
+    <div class="color-body">
+      <p>Blue does not shout, but it gets results. It helps people read faster, remember more, and feel at ease, and in a world of shrinking attention spans, that calm clarity is everything.</p>
+      <p class="quote">&ldquo;Trustworthy&rdquo; was not just the top response for blue. It was the dominant one.</p>
+      <p>The association runs deep: the sky, the ocean, the things that represent stability in the natural world. A blue header does not just organize content, it establishes hierarchy before a single word is read.</p>
+    </div>
+    <div class="color-stats">
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="num" data-count="88">0</span>%<span class="cap">Participants who recalled a blue-framed clause after 48 hours, small sample</span></div>
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><span class="num" data-count="70">0</span>%<span class="cap">Associated blue with reliability, informal survey</span></div>
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="num" data-count="550">0</span> m/s<span class="cap">Median recognition time, internal test set</span></div>
+    </div>
+    <p class="color-section-note">Most documents fail because they treat color as decoration, not communication architecture. Use blue for structure. Save red for focus.</p>
+    <div class="cite">Directional support: colour-memory associations documented in Dzulkifli &amp; Mustafar (2013) and Hall &amp; Hanna (2004); figures above are this project's own small-sample testing, not drawn from those studies.</div>
+  </div>
+</section>
+
+<section class="color-section red reveal">
+  <div class="wrap-wide">
+    <span class="eyebrow">Psychology of Color</span>
+    <h2>Red. Alert, emphasis, precision.</h2>
+    <p class="lede">If everything is red, nothing is. This is the most misused color in legal design, and the easiest one to get wrong.</p>
+    <div class="color-swatch"><span class="chip red"></span><span class="lbl">Red</span></div>
+    <span class="pilot-tag">Pilot observation, not peer reviewed</span>
+    <div class="color-stats">
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="num" data-count="90">0</span>%<span class="cap">Highest recall rate of the three colors in this project's own testing</span></div>
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="num" data-count="470">0</span> m/s<span class="cap">Fastest median recognition time, internal test set</span></div>
+    </div>
+    <div class="color-body">
+      <p>Red grabs attention, fast. It is broadly associated in the cognitive psychology literature with threat and urgency detection, which is exactly why it is the most misused color in legal design.</p>
+      <p>Most people think red creates urgency, so they use it for everything. In practice it tends to create an urgent feeling to close the document and walk away. The rule this project follows: if everything is urgent, nothing is.</p>
+    </div>
+    <div class="use-cases">
+      <div class="use-case"><span class="n">Use for</span><p>Specific deadlines, delivery methods, and numbers or dates that trigger legal obligations.</p></div>
+      <div class="use-case"><span class="n">Use for</span><p>Risk indicators. Red borders around clauses that shift significant liability, reserved for the highest risk provisions only.</p></div>
+    </div>
+    <div class="avoid-list">
+      <div>Do not use red for headers, titles, or full paragraphs. It reduces readability.</div>
+      <div>Do not use red in visuals unless denoting loss, risk, or non-compliance.</div>
+      <div>Do not use red for reviewer comments. It desensitizes readers to its real alert function.</div>
+    </div>
+  </div>
+</section>
+
+<section class="color-section yellow reveal">
+  <div class="wrap-wide">
+    <span class="eyebrow">Psychology of Color</span>
+    <h2>Yellow. Notice, process, remember.</h2>
+    <p class="lede">Like red, but with better people skills. It captures attention without triggering the stress response red does.</p>
+    <div class="color-swatch"><span class="chip yellow"></span><span class="lbl">Yellow</span></div>
+    <span class="pilot-tag">Pilot observation, not peer reviewed</span>
+    <div class="color-stats">
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="num" data-count="88">0</span>%<span class="cap">Recall rate for yellow-highlighted clauses, small sample</span></div>
+      <div class="color-stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="num" data-count="475">0</span> m/s<span class="cap">Median recognition time, internal test set</span></div>
+    </div>
+    <div class="color-body">
+      <p>Warm colors, yellow in particular, are associated in the literature with attention capture without the stress response red tends to trigger, which makes it well suited to cognitive engagement rather than alarm. It does not yell, and that distinction matters in legal design.</p>
+      <p class="quote">Yellow does not warn. It guides.</p>
+      <p>A clause buried in paragraph forty seven goes unread. Highlight the same line in yellow, and people suddenly see what they are entitled to, not just what they are stuck with.</p>
+    </div>
+    <div class="use-cases">
+      <div class="use-case"><span class="n">Highlight user choice</span><p>Optional actions, rights, and non-mandatory elements. Where readers actually have power.</p></div>
+      <div class="use-case"><span class="n">Reveal hidden consequences</span><p>Auto-renewals, interest charges, the quiet risks people skim past.</p></div>
+      <div class="use-case"><span class="n">Emphasize benefits</span><p>Shift the document from what you cannot do to what you get.</p></div>
+    </div>
+    <div class="avoid-list">
+      <div>Do not highlight entire paragraphs. It strains the eyes and kills readability.</div>
+      <div>Do not pair yellow with white or light backgrounds. It disappears.</div>
+      <div>Do not use yellow for deadlines or terminations. That is red's job.</div>
+    </div>
+  </div>
+</section>
+
+<div class="demo">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">Try It Yourself</span>
+    <h2>The Clause X-Ray.</h2>
+    <p class="lede" style="color:#a6a49d;">An unedited termination clause. Click a color to see what the research says it should carry.</p>
+    <div class="demo-shell">
+      <div class="demo-toolbar">
+        <span class="hint">apply &rarr;</span>
+        <button class="swatch-btn active" data-c="none">None</button>
+        <button class="swatch-btn" data-c="blue">Blue &middot; structure</button>
+        <button class="swatch-btn" data-c="red">Red &middot; risk</button>
+        <button class="swatch-btn" data-c="yellow">Yellow &middot; your choice</button>
+      </div>
+      <div class="demo-body" id="demoBody" data-active="none">
+        This Agreement shall commence on the Effective Date. <mark class="tag-blue">Either party may terminate this Agreement by providing thirty (30) days' written notice to the other party.</mark> <mark class="tag-red">Failure to provide such notice within the required period will result in an automatic twelve (12) month renewal at the then-current rate.</mark> Notwithstanding the foregoing, <mark class="tag-yellow">the Client retains the right to request a seven (7) day review period before final delivery, at no additional cost.</mark> All other terms of this Agreement shall remain in full force and effect.
+      </div>
+      <div class="demo-caption">// blue signals what is structural. red signals what will cost you. yellow signals what is actually yours to use.</div>
+    </div>
+  </div>
+</div>
+</div><!-- /panel-colors -->
+
+<section id="index" class="tab-panel">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">Introducing</span>
+    <h2>The Human Law Index.</h2>
+    <p class="lede">A document can be legally correct and still be terrible to read. The Human Law Index is an experimental way of measuring how much friction a legal document puts between a person and the thing they actually need to know. Paste a clause. Drop a .txt. See what the words are doing.</p>
+
+    <div class="hli-tool">
+      <div class="hli-input">
+        <div class="uploader-drop" id="uploaderDrop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg>
+          <p><strong>Drop a .txt file</strong>, or paste text into the box below.</p>
+          <input type="file" id="uploaderFile" accept=".txt" hidden>
+        </div>
+        <textarea id="uploaderText" spellcheck="false">Notwithstanding anything to the contrary contained herein, the Licensor makes no representation, warranty, or guarantee, whether express or implied, that the Licensed Software shall be compatible, interoperable, or otherwise capable of integration with any hardware, equipment, or peripheral device not expressly manufactured, licensed, or authorized by Licensor or its designated affiliates.</textarea>
+        <button class="uploader-btn" id="uploaderScan">Score this text &rarr;</button>
+        <p class="uploader-caveat">Nothing is uploaded anywhere, this runs entirely in your browser. Illustrative, not a substitute for the real model this project is building toward.</p>
+      </div>
+
+      <div class="hli-output">
+        <span class="hli-textonly-banner">Text-only assessment</span>
+
+        <div class="hli-score-big">
+          <div class="hli-score-row">
+            <span id="hliScoreNum">100</span>
+            <span class="hli-score-label">/ 100<br>starts here, friction subtracts</span>
+          </div>
+          <div class="hli-score-tagline" id="hliTagline">Paste a clause and click &ldquo;Score this text.&rdquo;</div>
+          <div class="hli-dominant-stat" id="hliDominantStat"></div>
+          <span class="hli-mode-tag">3 of 7 categories measured from text alone</span>
+        </div>
+
+        <div class="hli-why">
+          <h5>Why this score?</h5>
+          <div class="hli-waterfall" id="hliWaterfall"></div>
+        </div>
+
+        <div class="radar-wrap">
+          <h5>Score shape, the three text-computable categories</h5>
+          <svg viewBox="-8 0 196 165" id="radarSvg" role="img" aria-label="Radar chart of the three text-computable categories">
+            <polygon points="90,25 146.3,122.5 33.7,122.5" fill="none" stroke="var(--line)" stroke-width="1"/>
+            <polygon points="90,41.25 125.2,114.4 54.8,114.4" fill="none" stroke="var(--line)" stroke-width="1"/>
+            <polygon points="90,57.5 104.1,106.2 75.9,106.2" fill="none" stroke="var(--line)" stroke-width="1"/>
+            <line x1="90" y1="90" x2="90" y2="25" stroke="var(--line)" stroke-width="1"/>
+            <line x1="90" y1="90" x2="146.3" y2="122.5" stroke="var(--line)" stroke-width="1"/>
+            <line x1="90" y1="90" x2="33.7" y2="122.5" stroke="var(--line)" stroke-width="1"/>
+            <polygon id="radarData" class="radar-data" points="90,90 90,90 90,90" fill="var(--red)" fill-opacity=".28" stroke="var(--red)" stroke-width="2"/>
+            <text x="90" y="13" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="var(--ink-dim)">READING BURDEN</text>
+            <text x="146" y="137" text-anchor="start" font-family="Space Mono, monospace" font-size="8" fill="var(--ink-dim)">SENTENCE</text>
+            <text x="34" y="137" text-anchor="end" font-family="Space Mono, monospace" font-size="8" fill="var(--ink-dim)">DEFINITIONS</text>
+          </svg>
+        </div>
+
+        <div class="hli-verdict" id="hliVerdict">
+          <div class="hli-verdict-label">Verdict</div>
+          <p class="hli-verdict-text" id="hliVerdictText">Awaiting input</p>
+          <div class="hli-verdict-stats" id="hliVerdictStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hli-cat-groups">
+      <div class="hli-cat-group">
+        <h6>What words can tell us <span class="frac">3 / 7 measurable from text</span></h6>
+        <div class="exp-table-wrap"><table class="exp-table">
+          <thead><tr><th>Category</th><th>What it measures</th></tr></thead>
+          <tbody>
+            <tr><td>01 &middot; Reading burden <span class="hli-tag live">live</span></td><td>How much time and attention the document demands</td></tr>
+            <tr><td>02 &middot; Sentence complexity <span class="hli-tag live">live</span></td><td>How much information the reader has to hold together at once</td></tr>
+            <tr><td>03 &middot; Definition burden <span class="hli-tag live">live</span></td><td>How often ordinary reading turns into legal vocabulary management</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="hli-cat-group">
+        <h6>What the document itself can tell us <span class="frac">4 / 7 require the actual document</span></h6>
+        <div class="exp-table-wrap"><table class="exp-table">
+          <thead><tr><th>Category</th><th>What it measures</th></tr></thead>
+          <tbody>
+            <tr><td>04 &middot; Visual hierarchy <span class="hli-tag">n/a</span></td><td>Can the reader see what matters?</td></tr>
+            <tr><td>05 &middot; Choice visibility <span class="hli-tag">n/a</span></td><td>Can they find their options?</td></tr>
+            <tr><td>06 &middot; Action clarity <span class="hli-tag">n/a</span></td><td>Can they tell what they need to do?</td></tr>
+            <tr><td>07 &middot; Accessibility <span class="hli-tag">n/a</span></td><td>Can different readers actually access the information?</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="cite" style="margin-top:24px;">This scan only assesses the words. A .txt file has no typography, hierarchy, colour, navigation, or accessibility information, so this score deliberately does not pretend to measure them. The full Human Law Index is designed for the document itself. This is not a final formula, it is a measuring stick: the weights are experimenter-set and will change as the project tests them against actual readers.</div>
+  </div>
+</section>
+
+<div class="tab-panel" id="panel-museum">
+<div class="museum reveal" id="museum">
+  <section>
+    <div class="wrap-wide">
+      <span class="eyebrow">Posts</span>
+      <h2>Seventeen short posts, written along the way.</h2>
+      <p class="lede" style="color:#a6a49d;">Field notes from the project, published one at a time. Click one open.</p>
+      <div class="exhibit-list" id="exhibitList"></div>
+    </div>
+  </section>
+</div>
+
+<section class="experiments">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">Open Experiments</span>
+    <h2>Not polished. Public. Ongoing.</h2>
+    <p class="lede">This is research being done in the open, not a finished case study.</p>
+    <div class="exp-grid">
+      <div class="exp-card"><span class="exp-status recruiting">Recruiting</span><h4>Does a reading-time estimate change how carefully people read?</h4><p>Testing whether a simple "4 min read" tag at the top of a contract changes attention the way it does for articles, or whether legal stakes override the effect entirely.</p></div>
+      <div class="exp-card"><span class="exp-status recruiting">Recruiting</span><h4>Can illustrations replace defined terms?</h4><p>A/B testing plain diagrams against dense definitional paragraphs for the same legal concept.</p></div>
+      <div class="exp-card"><span class="exp-status pilot">Pilot complete</span><h4>Can Gen Z understand NDAs better with timelines?</h4><p>Early results suggest sequence based layouts outperform clause numbered formats for first time signers.</p></div>
+    </div>
+  </div>
+</section>
+</div><!-- /panel-museum -->
+
+<section id="researcher" class="tab-panel">
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">About</span>
+    <h2>About the researcher.</h2>
+
+    <p class="researcher-statement reveal">Hi, I&rsquo;m Ashwin. I make legal things less <span class="crayon-underline">awkward</span> for real people<span class="qmark-mini" aria-hidden="true">?</span></p>
+
+    <div class="researcher">
+      <div class="researcher-mark">AG</div>
+      <div>
+        <h4>Ashwin Gupta</h4>
+        <div class="role">India-qualified Advocate &middot; Commercial &amp; Technology Law</div>
+        <p style="font-size:15px;color:var(--ink-dim);max-width:56ch;">Advocate working in commercial and technology law, previously a foreign attorney and paralegal at a law firm in Fukuoka, Japan, and an LL.M. candidate at Kyushu University as a MEXT Scholar, where these questions first took shape in Professor Erik P.M. Vermeulen's course on legal risk and design. This is an independent research initiative, run outside of and separate from any employer, focused on plain language legal design and how documents fail the people bound by them.</p>
+        <div class="researcher-badges">
+          <span class="rbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M15 2v5h5M8 12h8M8 16h5"/></svg>Advocate</span>
+          <span class="rbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>LL.M., Kyushu University</span>
+          <span class="rbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/></svg>MEXT Scholar</span>
+        </div>
+      </div>
+    </div>
+    <div class="cite" style="margin-top:34px;">Methodology notes, the Experiment 001 protocol, and raw materials are available on request. The numbers on this page are a starting point, not a conclusion.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner"><span class="brand-mark-text">making law <em>human</em></span></div>
+</footer>
+
+<script>
+(function(){
+  function scrambleIn(el, delay){
+    if(!el) return;
+    const final = el.textContent;
+    const chars = 'XQZVWJK§¶†‡#%&0123456789';
+    const len = final.length;
+    const duration = 900;
+    const startAt = performance.now() + delay;
+    function frame(now){
+      const elapsed = now - startAt;
+      if(elapsed < 0){ requestAnimationFrame(frame); return; }
+      const progress = Math.min(1, elapsed / duration);
+      let out = '';
+      for(let i=0;i<len;i++){
+        const c = final[i];
+        if(c === ' '){ out += ' '; continue; }
+        const lockAt = (i/len) * 0.65 + 0.2;
+        if(progress >= lockAt){
+          out += c;
+        } else {
+          out += chars[Math.floor(Math.random()*chars.length)];
+        }
+      }
+      el.textContent = out;
+      if(progress < 1){ requestAnimationFrame(frame); }
+      else { el.textContent = final; }
+    }
+    requestAnimationFrame(frame);
+  }
+  scrambleIn(document.getElementById('hltLine1'), 250);
+  scrambleIn(document.getElementById('hltLine2'), 550);
+
+  const stage = document.getElementById('heroStage');
+  const wrap = document.getElementById('heroLogoWrap');
+  const hero = document.getElementById('top');
+  const scribble = document.getElementById('hltScribble');
+
+  const crayons = ['var(--red)','var(--gold)','var(--content-blue)','var(--orange)'];
+  const jargon = document.querySelectorAll('#heroJargon span');
+  jargon.forEach((el,i)=>{ el.style.setProperty('--jc', crayons[i % crayons.length]); });
+
+  if(hero && jargon.length){
+    hero.addEventListener('mousemove', (e)=>{
+      jargon.forEach(el=>{
+        const er = el.getBoundingClientRect();
+        const dx = e.clientX - (er.left + er.width/2);
+        const dy = e.clientY - (er.top + er.height/2);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        el.classList.toggle('near', dist < 130);
+      });
+    });
+    hero.addEventListener('mouseleave', ()=>{
+      jargon.forEach(el=> el.classList.remove('near'));
+    });
+    jargon.forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        el.classList.toggle('humanized');
+      });
+    });
+  }
+  document.querySelectorAll('.hero-subline .w').forEach((el,i)=>{
+    el.style.transitionDelay = (0.35 + i*0.032) + 's';
+  });
+  if(scribble){
+    setTimeout(()=> scribble.classList.add('in'), 700);
+  }
+
+  const cue = document.querySelector('.hero-scroll-cue');
+  if(cue){
+    cue.addEventListener('click', ()=>{
+      document.getElementById('board')?.scrollIntoView({behavior:'smooth'});
+    });
+  }
+})();
+
+(function(){
+  const words = document.querySelectorAll('.hl-word');
+  const note = document.getElementById('hlTeaserNote');
+  if(!words.length || !note) return;
+  words.forEach(w=>{
+    w.addEventListener('click', ()=>{
+      const wasActive = w.classList.contains('active');
+      words.forEach(x=>x.classList.remove('active'));
+      note.classList.remove('show');
+      if(!wasActive){
+        w.classList.add('active');
+        setTimeout(()=>{
+          note.textContent = w.dataset.tip;
+          note.classList.add('show');
+        }, 80);
+      }
+    });
+  });
+})();
+
+(function(){
+  const circles = document.querySelectorAll('.venn-c');
+  const labels = document.querySelectorAll('.venn-label');
+  const panels = document.querySelectorAll('.venn-detail-panel');
+  function select(i){
+    circles.forEach(x=>x.classList.toggle('active', x.dataset.i===i));
+    labels.forEach(x=>x.classList.toggle('active', x.dataset.i===i));
+    panels.forEach(p=>p.classList.toggle('active', p.dataset.i===i));
+  }
+  circles.forEach(c=> c.addEventListener('click', ()=> select(c.dataset.i)));
+  labels.forEach(l=> l.addEventListener('click', ()=> select(l.dataset.i)));
+})();
+
+(function(){
+  const drop = document.getElementById('uploaderDrop');
+  const fileInput = document.getElementById('uploaderFile');
+  const textarea = document.getElementById('uploaderText');
+  const btn = document.getElementById('uploaderScan');
+  if(!drop || !btn) return;
+
+  function readFile(file){
+    const reader = new FileReader();
+    reader.onload = e => { textarea.value = e.target.result; };
+    reader.readAsText(file);
+  }
+  drop.addEventListener('click', ()=> fileInput.click());
+  drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', ()=> drop.classList.remove('drag'));
+  drop.addEventListener('drop', e=>{
+    e.preventDefault(); drop.classList.remove('drag');
+    const file = e.dataTransfer.files[0];
+    if(file) readFile(file);
+  });
+  fileInput.addEventListener('change', e=>{
+    const file = e.target.files[0];
+    if(file) readFile(file);
+  });
+
+  function radarPoint(score01, axisIndex){
+    const angles = [-90, 30, 150];
+    const rad = angles[axisIndex] * Math.PI/180;
+    const r = Math.max(2, score01 * 65);
+    const x = 90 + r*Math.cos(rad);
+    const y = 90 + r*Math.sin(rad);
+    return x.toFixed(1)+','+y.toFixed(1);
+  }
+
+  function progressivePenalty(value, bands){
+    for(const [thresh, pen] of bands){
+      if(value <= thresh) return pen;
+    }
+    return bands[bands.length-1][1];
+  }
+
+  function score_it(){
+    const text = textarea.value.trim();
+    if(!text) return;
+
+    const words = text.split(/\s+/).filter(Boolean);
+    const sentences = text.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.length > 3);
+    const sentCount = Math.max(1, sentences.length);
+    const avgSentLen = words.length / sentCount;
+
+    const definedTerms = (text.match(/\b[A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*){1,3}\b/g) || []).length;
+    const definedDensity = words.length ? (definedTerms / words.length) * 100 : 0;
+
+    const commaCount = (text.match(/,/g) || []).length;
+    const avgCommasPerSentence = commaCount / sentCount;
+
+    const paragraphs = text.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+    const paragraphCount = Math.max(1, paragraphs.length);
+
+    const sentencePenalty = progressivePenalty(avgSentLen, [
+      [20,-2],[30,-8],[40,-16],[55,-24],[70,-32],[90,-40],[Infinity,-50]
+    ]);
+    const structuralPenalty = progressivePenalty(avgCommasPerSentence, [
+      [2,-2],[4,-8],[6,-16],[9,-24],[Infinity,-32]
+    ]);
+    const definitionPenalty = progressivePenalty(definedDensity, [
+      [2,-2],[4,-8],[6,-16],[9,-24],[Infinity,-32]
+    ]);
+    const readingPenalty = progressivePenalty(words.length, [
+      [50,-2],[150,-6],[300,-12],[500,-18],[700,-24],[Infinity,-30]
+    ]);
+    let wallOfTextPenalty = 0;
+    if(paragraphCount <= 1 && words.length > 150){
+      wallOfTextPenalty = -10;
+    }
+
+    const totalPenalty = sentencePenalty + structuralPenalty + definitionPenalty + readingPenalty + wallOfTextPenalty;
+    const overall = 100 + totalPenalty;
+
+    const scoreEl = document.getElementById('hliScoreNum');
+    scoreEl.textContent = overall;
+    scoreEl.style.color = overall >= 70 ? '#1a8a4a' : (overall >= 40 ? 'var(--gold)' : 'var(--red)');
+
+    let tagline;
+    if(overall >= 70) tagline = "The document respects its reader.";
+    else if(overall >= 40) tagline = "Workable, but the reader is doing extra work.";
+    else if(overall >= 0) tagline = "The document is fighting its reader.";
+    else tagline = "The document is actively creating unnecessary friction.";
+    document.getElementById('hliTagline').textContent = tagline;
+
+    document.getElementById('hliDominantStat').innerHTML =
+      '<b>' + avgSentLen.toFixed(1) + '</b> words / sentence';
+
+    const wf = document.getElementById('hliWaterfall');
+    const rows = [
+      ['100','Starting point',''],
+      [sentencePenalty,'Sentence length','neg'],
+      [structuralPenalty,'Structural complexity','neg'],
+      [definitionPenalty,'Definition burden','neg'],
+      [readingPenalty,'Reading burden','neg'],
+    ];
+    if(wallOfTextPenalty !== 0) rows.push([wallOfTextPenalty,'Wall-of-text penalty','neg']);
+    rows.push([overall,'Final text-only score','']);
+    wf.innerHTML = rows.map(([val,label,cls])=>
+      `<div class="hli-wf-row"><span class="hli-wf-val ${cls}">${val}</span><span class="hli-wf-label">${label}</span></div>`
+    ).join('');
+
+    const sentSeverity = Math.min(1, Math.abs(sentencePenalty) / 50);
+    const readSeverity = Math.min(1, Math.abs(readingPenalty) / 30);
+    const defSeverity  = Math.min(1, Math.abs(definitionPenalty) / 32);
+    const pts = [radarPoint(readSeverity,0), radarPoint(sentSeverity,1), radarPoint(defSeverity,2)].join(' ');
+    document.getElementById('radarData').setAttribute('points', pts);
+
+    let verdict;
+    if(overall >= 70) verdict = "Reads like it was written for a person, not a court.";
+    else if(overall >= 40) verdict = "Sentence length and jargon density are already <b>working against the reader</b>.";
+    else if(overall >= 0) verdict = "Most readers would <b>skim past this, not read it</b>.";
+    else verdict = "This is not unclear, it is <b>hostile by design</b>.";
+    document.getElementById('hliVerdictText').innerHTML = verdict;
+
+    const readMin = Math.max(1, Math.round(words.length / 200));
+    document.getElementById('hliVerdictStats').innerHTML =
+      '<div><b>' + words.length + '</b>words</div>' +
+      '<div><b>' + avgSentLen.toFixed(1) + '</b>words / sentence</div>' +
+      '<div><b>' + readMin + 'm</b>read time</div>';
+  }
+
+  btn.addEventListener('click', score_it);
+  score_it();
+})();
+
+(function(){
+  const steps = document.querySelectorAll('.stair-step');
+  const layers = document.querySelectorAll('.layer');
+  steps.forEach(step=>{
+    const i = step.dataset.i;
+    const target = document.querySelector('.layer[data-i="'+i+'"]');
+    step.addEventListener('mouseenter', ()=>{ target?.classList.add('linked'); });
+    step.addEventListener('mouseleave', ()=>{ target?.classList.remove('linked'); });
+  });
+  layers.forEach(layer=>{
+    const i = layer.dataset.i;
+    const step = document.querySelector('.stair-step[data-i="'+i+'"]');
+    layer.addEventListener('mouseenter', ()=>{ step?.classList.add('linked'); });
+    layer.addEventListener('mouseleave', ()=>{ step?.classList.remove('linked'); });
+  });
+})();
+
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+(function(){
+  // Maps a nav key (matches data-tab) to the panel it controls.
+  const panelIdFor = {
+    top:'panel-top',
+    origin:'origin',
+    experiment:'experiment',
+    framework:'panel-framework',
+    ai:'ai',
+    colors:'panel-colors',
+    index:'index',
+    museum:'panel-museum',
+    researcher:'researcher'
+  };
+  const panels = {};
+  Object.keys(panelIdFor).forEach(key=>{ panels[key] = document.getElementById(panelIdFor[key]); });
+  const navLinks = document.querySelectorAll('a[data-tab]');
+
+  function showTab(key){
+    const target = panels[key];
+    if(!target) return;
+    Object.values(panels).forEach(p=>{ if(p) p.classList.remove('active'); });
+    target.classList.add('active');
+    navLinks.forEach(a=>{ a.classList.toggle('current', a.dataset.tab === key); });
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+    target.querySelectorAll('.reveal').forEach(el=>{ el.classList.add('in'); });
+  }
+
+  // Sections that live inside a bigger panel resolve to that panel's tab.
+  const aliases = { disciplines:'framework' };
+
+  function keyFromHash(){
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if(panels[h]) return h;
+    if(aliases[h]) return aliases[h];
+    return 'top';
+  }
+
+  function setHash(key){
+    if(location.hash === '#' + key) return;
+    try { history.pushState(null, '', '#' + key); }
+    catch(err){ location.hash = key; }
+  }
+
+  navLinks.forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      setHash(a.dataset.tab);
+      showTab(a.dataset.tab);
+    });
+  });
+
+  // Back/forward buttons and hand-edited URLs
+  window.addEventListener('popstate', ()=> showTab(keyFromHash()));
+  window.addEventListener('hashchange', ()=> showTab(keyFromHash()));
+
+  // Deep links: open the right tab on first load (e.g. ...Making-Law-Human/#index)
+  if(location.hash) showTab(keyFromHash());
+})();
+
+(function(){
+  const bridge = document.getElementById('statBridge');
+  if(!bridge) return;
+  const vals = bridge.querySelectorAll('.stat-bridge-value');
+  let done = false;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !done){
+        done = true;
+        vals.forEach(el=>{
+          const target = parseInt(el.textContent, 10);
+          const small = el.querySelector('small');
+          const suffix = small ? small.outerHTML : '';
+          let n = 0;
+          const step = Math.max(1, Math.round(target/24));
+          const timer = setInterval(()=>{
+            n += step;
+            if(n >= target){ n = target; clearInterval(timer); }
+            el.innerHTML = n + suffix;
+          }, 18);
+        });
+        io.disconnect();
+      }
+    });
+  }, {threshold:0.4});
+  io.observe(bridge);
+})();
+
+(function(){
+  const pathEl = document.getElementById('pulsePath');
+  const amp = document.getElementById('pulseAmp');
+  const scroll = document.getElementById('pulseScroll');
+  const readout = document.getElementById('pulseReadout');
+  const legalDoc = document.getElementById('pulseDocLegal');
+  const humanDoc = document.getElementById('pulseDocHuman');
+  if(!pathEl || !amp || !scroll || !legalDoc || !humanDoc) return;
+
+  function buildPath(periods, periodWidth, h){
+    let d = `M0,${h}`;
+    for(let i=0;i<periods;i++){
+      const x = i*periodWidth;
+      d += ` L${x+20},${h} L${x+26},${h-20} L${x+32},${h+30} L${x+38},${h-25} L${x+44},${h+8} L${x+50},${h} L${x+periodWidth},${h}`;
+    }
+    return d;
+  }
+  pathEl.setAttribute('d', buildPath(12, 100, 40));
+
+  function setMode(mode){
+    amp.classList.remove('mode-anxious','mode-calm');
+    scroll.classList.remove('mode-anxious','mode-calm','speed-fast','speed-slow');
+    if(mode === 'anxious'){
+      amp.classList.add('mode-anxious');
+      scroll.classList.add('mode-anxious','speed-fast');
+      if(readout) readout.textContent = 'Reading pulse: spiking';
+    } else if(mode === 'calm'){
+      amp.classList.add('mode-calm');
+      scroll.classList.add('mode-calm','speed-slow');
+      if(readout) readout.textContent = 'Reading pulse: steady';
+    } else {
+      if(readout) readout.textContent = 'Reading pulse: normal';
+    }
+  }
+
+  legalDoc.addEventListener('mouseenter', ()=> setMode('anxious'));
+  legalDoc.addEventListener('mouseleave', ()=> setMode('idle'));
+  legalDoc.addEventListener('touchstart', ()=> setMode('anxious'), {passive:true});
+  humanDoc.addEventListener('mouseenter', ()=> setMode('calm'));
+  humanDoc.addEventListener('mouseleave', ()=> setMode('idle'));
+  humanDoc.addEventListener('touchstart', ()=> setMode('calm'), {passive:true});
+})();
+
+(function(){
+  const wrap = document.getElementById('powerlessWrap');
+  const note = document.getElementById('marginNote');
+  if(!wrap || !note) return;
+  const show = ()=> note.classList.add('visible');
+  const hide = ()=> note.classList.remove('visible');
+  wrap.addEventListener('mouseenter', show);
+  wrap.addEventListener('mouseleave', hide);
+  wrap.addEventListener('focus', show);
+  wrap.addEventListener('blur', hide);
+  wrap.addEventListener('click', (e)=>{ e.preventDefault(); note.classList.toggle('visible'); });
+})();
+
+(function(){
+  const startBtn = document.getElementById('expStart');
+  const stage = document.getElementById('expStage');
+  if(!startBtn || !stage) return;
+
+  const conditions = {
+    written: {
+      tag: 'You were assigned: As written',
+      clause: "Client shall provide Provider with no less than thirty (30) days' prior written notice of intent to terminate this Agreement, said notice to be delivered in accordance with Section 14, absent which this Agreement shall automatically renew for a successive term of twelve (12) months on terms otherwise unchanged herein.",
+      cohortTime: 135, cohortAcc: 42
+    },
+    redesigned: {
+      tag: 'You were assigned: Redesigned',
+      clause: "If you want to cancel, tell us in writing at least 30 days before your renewal date. If you do not, your plan will automatically renew for another year.",
+      cohortTime: 58, cohortAcc: 83
+    }
+  };
+
+  const options = [
+    {id:'a', text:"I must give at least 30 days' written notice before my renewal date if I want to cancel.", correct:true},
+    {id:'b', text:"I can cancel any time without giving notice.", correct:false},
+    {id:'c', text:"I must pay a cancellation fee if I want to end the agreement early.", correct:false},
+    {id:'d', text:"The agreement ends automatically after 12 months no matter what I do.", correct:false}
+  ];
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  let timerInterval, startTime, chosenKey;
+
+  function renderReading(){
+    chosenKey = Math.random() < 0.5 ? 'written' : 'redesigned';
+    const cond = conditions[chosenKey];
+    startTime = performance.now();
+    stage.innerHTML = `
+      <span class="exp-live-tag">${cond.tag}</span>
+      <span class="exp-live-timer" id="expTimer">0.0s</span>
+      <div class="exp-live-clause">${cond.clause}</div>
+      <button class="exp-live-next" id="expNext" type="button">I know my obligation &rarr;</button>
+    `;
+    const timerEl = document.getElementById('expTimer');
+    timerInterval = setInterval(()=>{
+      const elapsed = (performance.now() - startTime) / 1000;
+      if(timerEl) timerEl.textContent = elapsed.toFixed(1) + 's';
+    }, 100);
+    document.getElementById('expNext').addEventListener('click', renderQuiz);
+  }
+
+  function renderQuiz(){
+    const shuffled = shuffle(options);
+    stage.innerHTML = `
+      <span class="exp-live-timer" id="expTimer2">0.0s</span>
+      <div class="exp-live-q">What is your obligation under that clause?</div>
+      <div class="exp-live-opts">
+        ${shuffled.map(o => `<button class="exp-live-opt" data-correct="${o.correct}" type="button">${o.text}</button>`).join('')}
+      </div>
+    `;
+    const timerEl2 = document.getElementById('expTimer2');
+    const tick = setInterval(()=>{
+      const elapsed = (performance.now() - startTime) / 1000;
+      if(timerEl2) timerEl2.textContent = elapsed.toFixed(1) + 's';
+    }, 100);
+    stage.querySelectorAll('.exp-live-opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        clearInterval(tick);
+        clearInterval(timerInterval);
+        const finalTime = (performance.now() - startTime) / 1000;
+        const wasCorrect = btn.dataset.correct === 'true';
+        renderResult(wasCorrect, finalTime);
+      });
+    });
+  }
+
+  function renderResult(wasCorrect, finalTime){
+    const cond = conditions[chosenKey];
+    const label = chosenKey === 'written' ? 'As written' : 'Redesigned';
+    const beatCohort = finalTime < cond.cohortTime;
+    stage.innerHTML = `
+      <div class="exp-live-result">
+        <div class="exp-live-verdict ${wasCorrect ? 'correct' : 'wrong'}">${wasCorrect ? 'Correct.' : 'Not quite.'}</div>
+        <div class="exp-live-compare">
+          <div class="exp-live-compare-cell"><b>${finalTime.toFixed(1)}s</b><span>Your time</span></div>
+          <div class="exp-live-compare-cell"><b>${cond.cohortTime}s</b><span>Pilot average, ${label}</span></div>
+          <div class="exp-live-compare-cell"><b>${cond.cohortAcc}%</b><span>Pilot accuracy, ${label}</span></div>
+        </div>
+        <p class="exp-live-note">${wasCorrect
+          ? (chosenKey === 'written'
+              ? "You read the dense version correctly, and faster or slower than most of the pilot cohort did. Most people in this condition did not."
+              : "You read the redesigned version, which is what most of the pilot cohort also got right, and quickly.")
+          : (chosenKey === 'written'
+              ? "You just became part of the 58% who could not, unprompted, state their own obligation from that version. That is the whole finding, happening to you in real time."
+              : "Even the redesigned version can be misread once. Reread it above, the words carrying the actual obligation are short on purpose.")}</p>
+        <button class="exp-live-restart" id="expRestart" type="button">Run it again, different condition possible &#8635;</button>
+      </div>
+    `;
+    document.getElementById('expRestart').addEventListener('click', renderReading);
+  }
+
+  startBtn.addEventListener('click', renderReading);
+})();
+
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.1});
+reveals.forEach(r=>io.observe(r));
+
+const nums = document.querySelectorAll('.num[data-count]');
+const io2 = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const target = +e.target.dataset.count;
+      let cur = 0;
+      const step = Math.max(1, Math.round(target/40));
+      const t = setInterval(()=>{
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(t); }
+        e.target.textContent = cur;
+      }, 20);
+      io2.unobserve(e.target);
+    }
+  });
+}, {threshold:0.4});
+nums.forEach(n=>io2.observe(n));
+
+const btnLegal = document.getElementById('btnLegal');
+const btnHuman = document.getElementById('btnHuman');
+const docLegal = document.getElementById('docBlock');
+const docHuman = document.getElementById('docBlockHuman');
+btnLegal.addEventListener('click', ()=>{
+  btnLegal.classList.add('active'); btnHuman.classList.remove('active');
+  docLegal.style.display=''; docHuman.style.display='none';
+});
+btnHuman.addEventListener('click', ()=>{
+  btnHuman.classList.add('active'); btnLegal.classList.remove('active');
+  docHuman.style.display=''; docLegal.style.display='none';
+});
+
+const demoBody = document.getElementById('demoBody');
+document.querySelectorAll('.swatch-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.swatch-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    demoBody.dataset.active = btn.dataset.c;
+  });
+});
+
+const rtSlider = document.getElementById('rtSlider');
+const rtFill = document.getElementById('rtFill');
+const rtLabel = document.getElementById('rtLabel');
+function updateRT(){
+  const v = +rtSlider.value;
+  let label;
+  if(v < 25){ label = "Dispute likelihood: low. Both sides roughly agree what \"reasonable\" means here."; }
+  else if(v < 55){ label = "Dispute likelihood: rising. One side is already assuming a much shorter window than the other."; }
+  else if(v < 80){ label = "Dispute likelihood: high. \"Reasonable\" has quietly become two incompatible promises."; }
+  else { label = "Dispute likelihood: this is now a legal proceeding, not a delivery date."; }
+  rtFill.style.width = v + '%';
+  rtLabel.textContent = label;
+}
+rtSlider.addEventListener('input', updateRT);
+updateRT();
+
+const exhibits = [
+  {n:"01", t:"The Hidden Refund", d:"A DJ subscription, a buried clause, and 120 dollars that explained an entire discipline better than fifty academic papers could.", body:"Buried in section sixteen of a music subscription's terms: integration limited to one specific brand of equipment. The customer service rep's closing line was that it was clearly stated in the terms I agreed to. This became the origin story for the whole project.", url:"https://www.linkedin.com/posts/ashwin-gupta001_makinglawhuman-legaldesign-makinglawhuman-activity-7304690730969575424-Nno3"},
+  {n:"02", t:"What Does This Mean?", d:"Watching a friend's contract turn from a wall of jargon into a question she could actually ask out loud.", body:"Legal design flips a power dynamic on its head: the radical notion that legal documents should make sense to the humans using them. The leap from \"I do not understand any of this\" to \"so my payment is due on the 15th\" is not just clarity, it is empowerment.", url:"https://www.linkedin.com/posts/ashwin-gupta001_thereisabetterway-makinglawhuman-legaldesign-activity-7307305811733622785-atv7"},
+  {n:"03", t:"No More Walls of Text", d:"We process visuals sixty thousand times faster than text. Contracts have not caught up.", body:"The question is not why make contracts visual, it is why we are still relying on dense, text heavy contracts at all. When a contract tells the story of what it actually does, the fine print stops needing to hide.", url:"https://www.linkedin.com/posts/ashwin-gupta001_thereisabetterway-legaldesign-makinglawhuman-activity-7308766757681340418-nHLm"},
+  {n:"04", t:"The Impossible NDA", d:"Rebuilt from scratch, same substance, a layout that works with human psychology instead of against it.", body:"Traditional legal formatting is built to repel human attention: dense paragraphs, endless walls of text, font sizes that require superhuman vision. The rebuild keeps every definition and obligation in full force, but adds visual hierarchy, spacing, and a layout the eye can actually follow.", url:"https://www.linkedin.com/posts/ashwin-gupta001_thereisabetterway-legaldesign-makinglawhuman-activity-7318087328902627329-9xT5"},
+  {n:"05", t:"The Layered Cake", d:"Step into the client's shoes, decode the real problem, then prototype and keep improving.", body:"Conventional law looks backward. Legal design looks forward. It is not about winning, it is about understanding, and about making complex human interactions feel human again.", url:"https://www.linkedin.com/posts/ashwin-gupta001_therelsabetterway-legaldesign-makinglawhuman-activity-7319954579301756928-4tJK"},
+  {n:"06", t:"Fifty Documents Later", d:"It was not shorter sentences. It was not icons. It was color.", body:"Blue checkboxes meant more completed forms. Red alerts, used right, meant fewer confused clients. A tiny yellow highlight meant more people actually reading their own rights. Color is not decoration in a legal document, it is direction.", url:"https://www.linkedin.com/posts/ashwin-gupta001_thereisabetterway-legaldesign-makinglawhuman-activity-7328691991154741248-GKSh"},
+  {n:"07", t:"Blue: The Quiet Overachiever", d:"Trustworthy was not the top response for blue. It was the dominant one.", body:"Blue helps people read faster, remember more, and feel at ease. Too little, it goes unnoticed. Too much, and the document reads like a birthday invitation instead of a contract that means something.", url:"https://www.linkedin.com/posts/ashwin-gupta001_legaldesign-colorpsychology-blue-activity-7334186680863571968-mcWY"},
+  {n:"08", t:"Red: The Fire Alarm", d:"Loud when needed, silent otherwise. That is the whole rule.", body:"Red triggers an immediate stress response, which is exactly why it should be rare. Save it for what actually matters: real deadlines, major liability shifts, deal breakers. If everything is urgent, nothing is.", url:"https://www.linkedin.com/posts/ashwin-gupta001_psychology-of-colors-red-activity-7340589948078563328-i-Zl"},
+  {n:"09", t:"Yellow: The Underestimated One", d:"People notice it eighty eight percent faster than most colors, but it never yells.", body:"A clause buried in paragraph forty seven goes unread. Highlight it in yellow, and suddenly it does not. Yellow does not warn, it guides, and that is the whole point of making law more human.", url:"https://www.linkedin.com/posts/ashwin-gupta001_psychology-of-colors-yellow-activity-7343515038663548928-a-XI"},
+  {n:"10", t:"Do I Need A Designer?", d:"Collaboration always helps. You do not need to wait for a design team to start.", body:"Legal design is not about aesthetics or fancy software, it is about making law work for people, and that starts with the people already trained to solve problems: lawyers. Redesign a form. Rewrite a clause. Start small.", url:"https://www.linkedin.com/posts/ashwin-gupta001_legaldesign-lawyerswhodesign-designthinking-activity-7349391717327917056-ejdZ"},
+  {n:"11", t:"The Silence Is The Failure", d:"When the questions stop and the client nods without understanding, that is not clarity.", body:"The legal industry has normalized confusion and called it standard. Legal design is not about lowering standards, it is about raising the bar for how people experience the law, feelings included.", url:"https://www.linkedin.com/posts/ashwin-gupta001_legaldesign-makinglawhuman-claritymatters-activity-7351134258930880513-8ZNv"},
+  {n:"12", t:"The Clause That Should Not Exist", d:"It exists because someone already crossed the line it describes. Enough times to need a clause.", body:"We have all been tempted to drop a wordy clause into an AI tool for a quick fix. One tiny shortcut feels harmless, until the mistake that should not happen already has, and the next one is waiting.", url:"https://www.linkedin.com/posts/ashwin-gupta001_ai-legaltech-law-activity-7366356574551875585-d5W8"},
+  {n:"13", t:"AI Is A Tool, Not A Scapegoat", d:"Confidential information: still your duty. AI outputs: still your job to check.", body:"A year ago, AI related clauses barely existed. Now they quietly define who checks the outputs, who carries the risk, and who pays when an AI confidently insists that two plus two equals banana.", url:"https://www.linkedin.com/posts/ashwin-gupta001_law-contracts-legaltech-activity-7369595145421275138-59k-"},
+  {n:"14", t:"Reasonable Is Not A Timeline", d:"Two weeks to you. Six months to them. In court, nobody knows.", body:"Vague contracts turn into drawn out projects and frustrated teams. The fix is not complicated: replace fluff with clarity, real dates, real numbers, real limits. It may feel too direct at first, but it prevents the headache of everyone quietly assuming something different.", url:"https://www.linkedin.com/posts/ashwin-gupta001_makinglawhuman-legaldesign-contracts-activity-7374686889989058560-7DhP"},
+  {n:"15", t:"Clauses Written To Outlive Their Purpose", d:"The contract ends. The deal dies. The clause is somehow still there.", body:"Forever does not protect anything. Secrets lose value, technology changes, companies disappear. A clause that outlives its purpose is not a safeguard, it is confusion with a signature on it.", url:"https://www.linkedin.com/posts/ashwin-gupta001_makinglawhuman-legaldesign-contracts-activity-7376830311072124928-z6NB"},
+  {n:"16", t:"Powerless", d:"On the gap between what AI can draft and what it will never understand.", body:"AI can draft a perfect contract. It will never know what it feels like to be on the other side of it, reading at midnight, too embarrassed to ask what a clause means because you already asked twice. No one should feel powerless reading documents about their own future. That gap is what this project exists to close.", url:"https://www.linkedin.com/posts/ashwin-gupta001_legaldesign-makinglawhuman-thereisabetterway-activity-7446916055421333504-uPDh"},
+  {n:"17", t:"The Emoji Clause", d:"A single glyph next to a clause did what three paragraphs of defined terms could not: made a reader actually stop and look.", body:"Legal writing has one register, formal and allergic to shortcuts, but readers do not process a document in that register, they skim it. A warning symbol next to a liability clause or a checkmark next to what someone is actually free to do changes reading behaviour before a single word is parsed. This is not about being casual with the law. It is about using every honest signal available, informal ones included, to get a reader to actually read. The open experiment on this page is testing exactly that, one clause at a time.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7494995283693490176/"}
+];
+const list = document.getElementById('exhibitList');
+exhibits.forEach(ex=>{
+  const div = document.createElement('div');
+  div.className = 'exhibit';
+  div.innerHTML = `
+    <div class="exhibit-head">
+      <div class="ex-num">${ex.n}</div>
+      <div><h4>${ex.t}</h4><p>${ex.d}</p></div>
+      <div class="exhibit-chevron">+</div>
+    </div>
+    <div class="exhibit-body"><div class="exhibit-body-inner">${ex.body}<br><a class="exhibit-link" href="${ex.url}" target="_blank" rel="noopener">Read the original post &#8599;</a></div></div>
+  `;
+  div.querySelector('.exhibit-head').addEventListener('click', ()=>{ div.classList.toggle('open'); });
+  list.appendChild(div);
+});
+</script>
+</body>
+</html>
